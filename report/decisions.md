@@ -208,3 +208,25 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   canonical ID, so they do not affect entity retrieval. 10-Ks call their own company "the
   Company"/"we" (Lear: 0 named mentions), so no coreference -> the entity retriever will also
   use `documents.company`.
+
+## D11. Relation extraction (Req A)
+
+- **What (`ingest/relations.py`):** two rules on spaCy's dependency parse, between companies
+  from the gazetteer (D10). Table `relations` (chunk_id, subject, relation, object, method,
+  evidence sentence).
+  - Customer rule: "<X>'s customers include <OEM>..." -> (X, supply, OEM). Possessor (`poss`)
+    gives the supplier; without one, the document's company (10-K "our/the Company's customers").
+  - SVO rule: company A as subject (`nsubj`) of a verb, company B as object (`dobj`, `dative`,
+    or `prep`+`pobj`) -> (A, verb lemma, B). "we"/"the Company" = the document's company.
+- **Error analysis:** the most frequent fact, "Volkswagen --supply--> Audi" (22 chunks, ~24 % of all
+  relations), came from NHTSA's "Owners may contact Audi customer service". A random sample of 10
+  (8/10 correct) did not reveal the size of this error; counting the most frequent facts did.
+  Fix: skip "customer" when its dependency is `compound` (a modifier, as in "customer service").
+- **Result (`report/evidence/relations.txt`):** 91 -> 65 relations (customer rule 41, SVO 24).
+  Random sample of 10: 10/10 correct (95 % Wilson CI 72-100 %). Relevance judged by Claude
+  (AI assistant); see AI usage declaration.
+- **Recall cost of the fix:** Lear -> General Motors (3 chunks) and BMW -> Toyota (2) were also
+  removed (precision/recall trade-off).
+- **Limitations:** active voice only ("supplied by X" is missed); verb direction kept as written
+  ("GM sources chips from TSMC" = (GM, source, TSMC)); only gazetteer companies (e.g. Honda missed);
+  some SVO verbs are uninformative ("announce", "rank").

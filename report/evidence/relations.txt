@@ -1,0 +1,58 @@
+relations stored: 65
+
+by method: {'customer_rule': 41, 'svo': 24}
+most frequent SVO verbs: [('recall', 13), ('rank', 2), ('announce', 2), ('file', 2), ('outsource', 1), ('establish', 1), ('ask', 1), ('provide', 1), ('form', 1)]
+
+distinct facts (subject, relation, object) and in how many chunks:
+    11  Volkswagen --recall--> Audi
+     6  Aptiv --supply--> General Motors
+     5  Visteon --supply--> Ford
+     3  Visteon --supply--> BMW
+     3  Visteon --supply--> General Motors
+     3  Visteon --supply--> Mercedes-Benz
+     3  Visteon --supply--> Stellantis
+     3  Visteon --supply--> Volkswagen
+     2  Aptiv --supply--> Stellantis
+     2  Aptiv --supply--> Volkswagen
+     2  BorgWarner --supply--> Ford
+     2  BorgWarner --supply--> General Motors
+     2  BorgWarner --supply--> Stellantis
+     2  Ford --announce--> CATL
+     2  Visteon --supply--> Toyota
+     1  Aptiv --supply--> Ford
+     1  BMW --recall--> Toyota
+     1  Bosch --form--> Samsung SDI
+     1  Bosch --supply--> Volkswagen
+     1  CATL --establish--> BMW
+
+===== 10 random relations (judge: correct yes/no) =====
+
+[customer_rule] Visteon --supply--> Stellantis
+   The Company's platforms leverage proven, scalable hardware and software solutions that enable the digital, electric, and autonomous evolution of the Company's global automotive customers, including BMW, Ford, Geely, General Motors, Honda, Jaguar/Land
+
+[customer_rule] Aptiv --supply--> Stellantis
+   Customer concentrations—As reflected in the table below, net sales to Stellantis N.V. (“Stellantis”), Volkswagen Group (“VW”) and General Motors (“GM”), Aptiv’s three largest customers, totaled approximately 28%, 31% and 31% of our total net sales fo
+
+[customer_rule] BorgWarner --supply--> Ford
+   All three of the Company’s primary North American customers, Ford, Stellantis, and General Motors, have major union contracts with the United Automobile, Aerospace and Agricultural Implement Workers of America.
+
+[svo] Bosch --form--> Samsung SDI
+   In June 2008, Bosch formed SB LiMotive, a 50:50 joint company with Samsung SDI.
+
+[svo] Volkswagen --recall--> Audi
+   Summary: Volkswagen Group of America, Inc. (Audi) is recalling certain 2021 Audi RS5 Sportback, 2020-2021 Audi A5 Sportback, and S5 Sportback vehicles.
+
+[svo] Volkswagen --recall--> Audi
+   Summary: Volkswagen Group of America, Inc. (Audi) is recalling certain 2021 Audi RS6 Avant, RS7, 2020-2021 A6 Allroad, S6 Sedan, S7, 2019-2021 A6 Sedan, and A7 vehicles.
+
+[customer_rule] Visteon --supply--> Ford
+   Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for each of the years 2022, 2021 and 2020, respectively.
+
+[customer_rule] Visteon --supply--> Stellantis
+   Our platforms leverage proven, scalable hardware and software solutions that enable the digital, electric, and autonomous evolution of our global automotive customers, including Ford, BMW, Mazda, Volkswagen, Renault, Nissan, Daimler, General Motors, 
+
+[svo] Volkswagen --recall--> Audi
+   Summary: Volkswagen Group of America, Inc. (Audi) is recalling certain 2017-2020 A4 Allroad, A4 Sedan, 2018-2019 RS5 Coupe, 2019 RS5 Sportback, 2018-2020 A5 Cabriolet, A5 Coupe, A5 Sportback, S4 Sedan, S5 Cabriolet, S5 Coupe, and Audi S5 Sportback ve
+
+[customer_rule] Aptiv --supply--> Stellantis
+   Customer concentrations—As reflected in the table below, net sales to General Motors (“GM”), Stellantis N.V. (“Stellantis”), Ford Motor Company (“Ford”) and Volkswagen Group (“VW”), Aptiv’s four largest customers, totaled approximately 34%, 35% and 3
