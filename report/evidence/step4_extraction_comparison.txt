@@ -1,0 +1,70 @@
+
+################ bmw_report_2022.pdf  page 12 ################
+
+[A current] chars=3453  lines=23  glued-column lines=2  hyphen breaks=1  time=24 ms
+   ... chains. The general situation was also exacerbated by repeated lockdowns in China and numerous bottlenecks affecting semiconductor availability. However, despite these adverse geo­political and macroeconomic circumstances, the BMW Group performed well in 202 ...
+
+[B stream] chars=1764  lines=30  glued-column lines=0  hyphen breaks=0  time=2 ms
+   ... at moves us all deeply. In economic terms, too, the conflict has had a massive impact, with severe repercussions for vital supply chains. The general situation was also exacerbated by repeated lockdowns in China and numerous bottlenecks affecting semiconductor availability. However, despite these adverse geo­political and macroeconomic circumstances, the BMW Group performed well in 2022 within the competitive environment. With around 2.4 million vehicles sold and the production of all-elec ...
+
+=== Document parser messages ===
+Warning: RapidOCR is missing. Install for much improved OCR results.
+Using Tesseract for OCR processing.
+
+[C layout] chars=1803  lines=15  glued-column lines=0  hyphen breaks=0  time=610 ms
+   ... that moves us all deeply. In economic terms, too, the conflict has had a massive impact, with severe repercussions for vital supply chains. The general situation was also exacerbated by repeated lockdowns in China and numerous bottlenecks affecting semiconductor availability. However, despite these adverse geo political and macroeconomic circumstances, the BMW Group performed well in 2022 within the competitive environment. With around 2.4 million vehicles sold and the production of all-electri ...
+
+################ bmw_report_2022.pdf  page 21 ################
+
+[A current] chars=4751  lines=32  glued-column lines=19  hyphen breaks=3  time=22 ms
+   ... le future events. Maximum flexibility and a strong relationship with our suppliers have sary, our BMW M GmbH also celebrated a record year – with the all-electric BMW i4 M50 guided us through the recent supply difficulties around semiconductors and wiring har- as the best-selling BMW M model. nesses. We are also using scenario planning to prepare for the difficult energy situation. ...
+
+[B stream] chars=3967  lines=54  glued-column lines=0  hyphen breaks=0  time=2 ms
+   ... mic by relying on its sound judgement. As a result, we are now even better equipped to deal with possible future events. Maximum flexibility and a strong relationship with our suppliers have guided us through the recent supply difficulties around semiconductors and wiring harnesses. We are also using scenario planning to prepare for the difficult energy situation. We know we can handle complexity and are capable of pivoting quickly if the situation ­requires. The many different challenges w ...
+
+=== Document parser messages ===
+Warning: RapidOCR is missing. Install for much improved OCR results.
+Using Tesseract for OCR processing.
+OCR on page.number=20/21.
+
+[C layout] chars=4047  lines=18  glued-column lines=0  hyphen breaks=0  time=406 ms
+   ... ndemic by relying on its sound judgement. As a result, we are now even better equipped to deal with possible future events. Maximum flexibility and a strong relationship with our suppliers have guided us through the recent supply difficulties around semiconductors and wiring harnesses. We are also using scenario planning to prepare for the difficult energy situation. We know we can handle complexity and are capable of pivoting quickly if the situation requires. The many different challenges we h ...
+
+################ continental_report_2022.pdf  page 7 ################
+
+[A current] chars=1747  lines=20  glued-column lines=1  hyphen breaks=2  time=11 ms
+   ... Letter 4 Chairman’s Letter Dear shareholders, After an eventful 2022, Continental can look ahead with confidence. Even though our earnings were impacted by the COVID-19 pandemic, the semiconductor shortage and soaring costs for raw materials, semi-finished products, energy and logistics, we continued to turn change into opportunity and achieved further success with the measures we have implemented across the corporation. We met ...
+
+[B stream] chars=1682  lines=21  glued-column lines=1  hyphen breaks=0  time=1 ms
+   ... Continental AG 2022 Annual Report To Our Shareholders Chairman’s Letter 4 Dear shareholders, After an eventful 2022, Continental can look ahead with confidence. Even though our earnings were impacted by the COVID-19 pandemic, the semiconductor shortage and soaring costs for raw materials, semi-finished products, energy and logistics, we continued to turn change into opportunity and achieved further success with the measures we have implemented across the corporation. We met the vast ...
+
+=== Document parser messages ===
+Warning: RapidOCR is missing. Install for much improved OCR results.
+Using Tesseract for OCR processing.
+OCR on page.number=6/7.
+.
+
+[C layout] chars=1818  lines=14  glued-column lines=1  hyphen breaks=0  time=295 ms
+   ... l AG 2022 Annual Report To Our Shareholders Chairman’s Letter # Chairman’s Letter Dear shareholders, After an eventful 2022, Continental can look ahead with confidence. Even though our earnings were impacted by the COVID-19 pandemic, the semiconductor shortage and soaring costs for raw materials, semi-finished products, energy and logistics, we continued to turn change into opportunity and achieved further success with the measures we have implemented across the corporation. We met ...
+
+################ continental_report_2022.pdf  page 10 ################
+
+[A current] chars=4481  lines=42  glued-column lines=29  hyphen breaks=8  time=20 ms
+   ... August September October November December Continental DAX EURO STOXX 50 STOXX Europe 600 Automobiles & Parts Data source: Bloomberg. Negative trend on the stock markets semiconductors and other electronic products primarily impacted The stock markets had a difficult year in 2022, particularly due to suppliers of automotive components and systems during the report- the effects of the war in Ukraine. Higher price ...
+
+[B stream] chars=3858  lines=74  glued-column lines=1  hyphen breaks=0  time=3 ms
+   ... y 11.7% in 2022 and ended the year at 3,793.62 points. Significant share price losses for automotive suppliers Many automotive stocks were directly or at least indirectly affected by the aforementioned developments in 2022. Price increases for semiconductors and other electronic products primarily impacted suppliers of automotive components and systems during the reporting period, while tire manufacturers were affected by the noticeable rise in the cost of raw materials and energy. This ...
+
+=== Document parser messages ===
+Warning: RapidOCR is missing. Install for much improved OCR results.
+Using Tesseract for OCR processing.
+OCR on page.number=6/7.
+
+[C layout] chars=3924  lines=18  glued-column lines=1  hyphen breaks=0  time=195 ms
+   ... sharp increase in inflation rates in many economies worldwide. Furthermore, the strict measures taken to contain the COVID-19 pandemic in China temporarily curbed local economic development and disrupted global supply chains due to port closures. semiconductors and other electronic products primarily impacted suppliers of automotive components and systems during the reporting period, while tire manufacturers were affected by the noticeable rise in the cost of raw materials and energy. This re ...
+
+================ SUMMARY over 4 pages ================
+method       glued-column lines  hyphen breaks   ms/page
+A current      51 / 117   (43.6%)             14        19
+B stream        2 / 179   ( 1.1%)              0         2
+C layout        2 / 65    ( 3.1%)              0       376
