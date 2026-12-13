@@ -6,4 +6,6 @@ __pycache__/
 data/raw/
 data/processed/
 data/scratch/
-data/*.db
+data/*.dbmodels/
+models/
+models/

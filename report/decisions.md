@@ -157,3 +157,31 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   (~13 h at 100k documents), LSH grows linearly.
 - **Why keep duplicates:** a repeated paragraph with updated figures shows a difference in
   reporting period (Req E), not a contradiction.
+
+## D9. Document-type classifier (Req A)
+
+- **What (`ingest/doctype.py`):** TF-IDF (words + word pairs, sublinear tf, min_df 2) +
+  logistic regression (class_weight balanced). 4 classes: recall_notice, annual_report,
+  regulatory_filing, encyclopedia. Saved model: `models/doctype.joblib` (rebuilt by the script).
+- **Evaluation:** 5-fold cross-validation grouped by company/article (21 groups), so a company's
+  near-duplicate paragraphs (D8) are never in both training and test. Baseline: majority class.
+
+  | Model                               | Accuracy | Macro-F1 |
+  | ----------------------------------- | -------- | -------- |
+  | Baseline (always regulatory_filing) | 0.619    | 0.191    |
+  | TF-IDF + LogReg, raw text           | 0.892    | 0.831    |
+  | TF-IDF + LogReg, names masked       | 0.885    | 0.836    |
+
+- **Finding: shortcut learning.** On raw text the top features of annual_report were company
+  names ("bmw", "bmw group", "continental"); of encyclopedia, "tsmc", "renesas". With only
+  2 companies in annual_report, grouped CV showed the model could not recognise a report of an
+  unseen company (recall 0.510).
+- **Fix:** `mask_names()` (`ingest/textprep.py`) replaces capitalised words with NAME.
+  Scores barely change (+0.005 macro-F1, a few documents, within noise), but top features become
+  genre cues ("year", "in 2022", "sector"; "was", "announced"; "our", "customers", "suppliers").
+  Chosen for that reason: the same accuracy, with features that should generalise.
+- **Limitations:** annual_report vs regulatory_filing confusion remains (15/49 reports predicted
+  as 10-K): both are corporate prose, and annual_report has only 2 companies. Masking also hides
+  sentence-initial words. The classifier knows only 4 types; the app will report "unknown type"
+  when the top probability is low.
+- **Recommendation:** add annual reports from more companies (e.g. Mercedes-Benz, ZF).

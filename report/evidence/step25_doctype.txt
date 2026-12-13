@@ -1,0 +1,28 @@
+documents: 452   groups (companies/articles): 21
+baseline (always regulatory_filing)  accuracy 0.619  macro-F1 0.191
+TF-IDF + LogReg, raw text            accuracy 0.892  macro-F1 0.831
+TF-IDF + LogReg, names masked        accuracy 0.885  macro-F1 0.836
+
+names-masked model:
+                   precision    recall  f1-score   support
+
+    annual_report      0.964     0.551     0.701        49
+     encyclopedia      0.667     0.787     0.722        61
+    recall_notice      1.000     1.000     1.000        62
+regulatory_filing      0.907     0.939     0.923       280
+
+         accuracy                          0.885       452
+        macro avg      0.884     0.819     0.836       452
+     weighted avg      0.893     0.885     0.882       452
+
+confusion matrix (rows = true, columns = predicted): ['annual_report', 'encyclopedia', 'recall_notice', 'regulatory_filing']
+[[ 27   7   0  15]
+ [  1  48   0  12]
+ [  0   0  62   0]
+ [  0  17   0 263]]
+
+model saved -> models/doctype.joblib
+annual_report     : year, group, on the, name group, in 2022, sector, for the, at the
+encyclopedia      : chip, name, company, name name, in name, was, announced, chip shortage
+recall_notice     : contact, 800, name may, may, recall, service at, name name, this recall
+regulatory_filing : our, customers, impacts, including, or, disruptions, of our, suppliers
