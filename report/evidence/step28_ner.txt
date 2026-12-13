@@ -1,0 +1,54 @@
+chunks processed: 1025 in 7.1 s
+
+entities per label:
+   ORG          2505
+   DATE         1669
+   CARDINAL      919
+   GPE           764
+   PERCENT       414
+   MONEY         361
+   PRODUCT       106
+   QUANTITY       39
+
+our companies (canonical ID): mentions in how many chunks
+   BMW                   251
+   Continental            82
+   NHTSA                  60
+   Volkswagen             49
+   Mercedes-Benz          29
+   TSMC                   28
+   Audi                   27
+   Visteon                20
+   Aptiv                  20
+   General Motors         19
+   Ford                   19
+   Porsche                17
+   NXP                    13
+   Stellantis             12
+   Renesas                 9
+   Toyota                  8
+   Bosch                   8
+   Infineon                5
+   CATL                    3
+   Samsung SDI             1
+   Northvolt               1
+   BorgWarner              1
+
+most frequent OTHER organisations (not in our list) - check for errors / missing names:
+     24  IMF
+     19  xDrive
+     19  MCU
+     17  Federal Motor Vehicle Safety Standard
+     16  Vehicle Identification Numbers
+     13  EU
+     12  the European Commission
+     11  the Group Financial Statements
+     11  Vitesco Technologies
+     10  Contract Manufacturing
+     10  Apple
+      9  IAS 37.86
+      9  Financial Services
+      8  PET
+      8  NCAP
+
+years mentioned in DATE entities: {1953: 1, 1986: 1, 1997: 2, 2000: 4, 2001: 2, 2004: 2, 2005: 2, 2006: 4, 2007: 1, 2008: 8, 2009: 1, 2011: 8, 2012: 4, 2013: 1, 2014: 14, 2015: 7, 2016: 4, 2017: 10, 2018: 16, 2019: 55, 2020: 225, 2021: 267, 2022: 321, 2023: 118, 2024: 63, 2025: 70, 2026: 50, 2027: 5, 2028: 2, 2030: 4, 2035: 4}

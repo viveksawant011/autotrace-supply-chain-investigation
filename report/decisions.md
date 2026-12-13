@@ -185,3 +185,26 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   sentence-initial words. The classifier knows only 4 types; the app will report "unknown type"
   when the top probability is low.
 - **Recommendation:** add annual reports from more companies (e.g. Mercedes-Benz, ZF).
+
+## D10. Named entity recognition (Req A)
+
+- **What (`ingest/ner.py`):** spaCy `en_core_web_sm` + an EntityRuler (gazetteer) placed BEFORE
+  the statistical NER. The ruler holds 26 companies with name variants and maps each variant to
+  one canonical ID ("BMW Group" -> BMW, "GM" -> General Motors, "MBUSA" -> Mercedes-Benz).
+  Kept labels: ORG, GPE, DATE, MONEY, PERCENT, PRODUCT, CARDINAL, QUANTITY (PERSON left out:
+  not needed, and keeps personal data minimal). Year extracted from DATE entities by regex.
+  Table `entities` (chunk_id, text, label, canonical, year).
+- **Incremental:** `extract_entities()` only processes chunks without entities (used by the app);
+  running the script rebuilds all (7 s for 1,025 chunks).
+- **Evidence (`report/evidence/step28_ner.txt`):** 6,777 entities; DATE years peak in
+  2020-2022 (225 / 267 / 321), matching the corpus scope.
+- **Finding: domain shift.** Of the 15 most frequent ORG strings spaCy found outside our list,
+  only 4 were real organisations (124 of 708 mentions, 18 %). Errors: "Company" (216),
+  "COVID-19" (162), "Group", "OEM", "LLC", "Automotive", "›" (PDF symbol). The model was trained
+  on general news/web text, not recall notices and filings.
+- **Fixes:** aliases MBUSA and ContiTech added (Mercedes-Benz 20 -> 29 chunks, Continental
+  69 -> 82); stop-list of the 7 most frequent false ORG strings (-513 entities exactly).
+- **Remaining limitations:** long-tail errors (xDrive, MCU, FMVSS labelled ORG); they get no
+  canonical ID, so they do not affect entity retrieval. 10-Ks call their own company "the
+  Company"/"we" (Lear: 0 named mentions), so no coreference -> the entity retriever will also
+  use `documents.company`.
