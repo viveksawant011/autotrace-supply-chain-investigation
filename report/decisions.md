@@ -59,13 +59,6 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Limitation:** Continental section headers of short sections (e.g. the 2-page
   Chairman's Letter) are not removed; about one line on some pages.
 
-## Open decisions
-
-- PDFs are about 98.8 % of all words (702,573 vs 8,792 for NHTSA). We must select
-  relevant pages, or the reports will dominate retrieval.
-- Keep the 2025 reports? They give a different reporting period (useful for Req E),
-  but mention semiconductors on only 1–2 pages. Decide during page selection.
-
 ## D5. PDF page selection
 
 - **What:** keep a page if it has >= 50 words and >= 2 hits of strong disruption terms
@@ -109,3 +102,36 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   separate word senses; the transformer components later address this.
 - **Note for Req A:** FY2021 and FY2022 filings repeat many risk-factor paragraphs almost
   verbatim. These are real near-duplicates for the duplicate detector.
+
+## D7. Wikipedia articles (independent background, cross-source facts)
+
+- **What:** 23 English Wikipedia articles (chip shortage, supply chain crisis, chip makers,
+  battery cell makers, suppliers, OEMs, NHTSA), downloaded with the MediaWiki API
+  (`ingest/collect_wikipedia.py`). Provenance in `data/metadata/wikipedia_catalogue.csv`
+  with the exact revision ID and permanent link (`index.php?oldid=...`). Licence CC BY-SA 4.0.
+- **Why:** independent of company self-reporting, so facts can be compared across sources
+  (Req E); contains links between companies for multi-hop questions (Req D).
+- **HTML -> text (`ingest/extract_wikipedia.py`):** body paragraphs (<p>) only, so infoboxes,
+  tables, lists and references are skipped; citation markers [1] removed; >= 25 words.
+- **Selection:** the D6 rule, with two corrections found by error analysis:
+  - the customer rule is not applied in OEM articles ("customers" there means car buyers);
+  - capitalised "X Semiconductor(s)" is a company name, not a topic
+    (regex `\b[A-Z][\w-]*\s+Semiconductors?\b`, case-sensitive).
+- **Evidence (`report/evidence/step19_wikipedia_selection.txt`):** 61 paragraphs kept
+  (5,866 of 58,422 words). 9 articles contribute nothing (short company histories).
+- **Precision (final sample, seed 13, no tuning afterwards):** 4/10 = 40 %
+  (95 % Wilson CI 17-69 %). Relevance judged by Claude (AI assistant); see AI usage declaration.
+- **Limitation:** chip-maker articles mention chips and production everywhere, so keyword
+  rules cannot separate company description from disruption content. Wikipedia is only
+  6.6 % of the corpus. Battery disruptions are thinly covered in all sources, so the
+  evaluation questions focus on the chip shortage.
+
+## Corpus summary (end of data collection)
+
+| Source         | Format    | Units          | Words  | Share  |
+| -------------- | --------- | -------------- | ------ | ------ |
+| NHTSA recalls  | JSON      | 62 records     | 8,792  | 9.9 %  |
+| Annual reports | PDF       | 49 pages       | 35,111 | 39.6 % |
+| SEC 10-K       | HTML      | 280 paragraphs | 38,887 | 43.9 % |
+| Wikipedia      | HTML      | 61 paragraphs  | 5,866  | 6.6 %  |
+| **Total**      | 3 formats | 452 units      | 88,656 |        |

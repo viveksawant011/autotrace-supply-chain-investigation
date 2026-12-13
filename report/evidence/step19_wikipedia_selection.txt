@@ -1,0 +1,58 @@
+article                                          paras   words  kept  kept words
+2020–2023 global chip shortage                      38   2,843    21       1,847
+2021–2023 global supply chain crisis                17   1,155     6         533
+NXP Semiconductors                                  21   1,859     2         170
+Infineon Technologies                               19   1,739     2         279
+Renesas Electronics                                 45   2,064     9         496
+TSMC                                                43   4,184    13       1,614
+Samsung SDI                                          6     385     0           0
+CATL                                                28   1,610     2         269
+LG Energy Solution                                   5     325     0           0
+Northvolt                                           30   1,869     1         160
+Continental AG                                      30   1,867     0           0
+Aptiv                                               11     866     0           0
+BorgWarner                                          13   1,725     0           0
+Lear Corporation                                    20     916     0           0
+Visteon                                              9     560     0           0
+Bosch (company)                                     54   4,881     4         437
+ZF Friedrichshafen                                   6     346     0           0
+BMW                                                 75   4,636     0           0
+Mercedes-Benz Group                                 57   3,816     1          61
+Volkswagen Group                                    60   3,988     0           0
+Audi                                               118  10,521     0           0
+Porsche                                             59   4,055     0           0
+National Highway Traffic Safety Administration      23   2,212     0           0
+
+Total kept: 61 paragraphs, 5,866 words
+
+===== 10 random kept paragraphs (judge: relevant yes/no) =====
+
+[WIKI_2020_2023_global_chip_shortage_para32] hits={'semiconductor': 1, 'chip': 3} customer_link=False
+   On September 24, 2021, Taiwan's TSMC said it is actively supporting and working with all stakeholders to overcome the global chip crisis, after its participation at the White House virtual meeting on September 23. Earlier in April 2021, TSMC announced that it plans to invest US$100 billion over the next three years to increase capacity at its plant
+
+[WIKI_2020_2023_global_chip_shortage_para35] hits={'semiconductor': 2, 'chip': 4, 'shortage': 3, 'disruption': 1} customer_link=False
+   On September 20, 2021, the CEO of U.S. automaker General Motors, Mary Barra, said that the chip shortage has forced a supply chain rethink. Barra said that the company will source more semiconductors directly from chip manufacturers instead of suppliers to adapt to the ongoing global chip shortage. In February 2023, General Motors reached a deal wi
+
+[WIKI_tsmc_para6] hits={'semiconductor': 1, 'chip': 1} customer_link=False
+   In 1986, Li Kwoh-ting, representing the Executive Yuan, invited Morris Chang to serve as the president of the Industrial Technology Research Institute (ITRI) and offered him a blank cheque to build Taiwan's chip industry. At that time, the Taiwanese government wanted to develop its semiconductor industry, but its high investment and high risk natur
+
+[WIKI_bosch_company_para27] hits={} customer_link=True
+   In 2006, Volkswagen asked Bosch for help in developing software for their emission defeat devices. Volkswagen is one of Bosch's biggest customers. Volkswagen engineers provided specifications to Bosch, who wrote the code. Bosch was concerned about the legality of the software and asked Volkswagen to assume responsibility if the fraud was discovered
+
+[WIKI_tsmc_para30] hits={'chip': 1} customer_link=False
+   It also offers "design for manufacturing" (DFM) customer services. In press publications, these processes will often be referenced, for example, for the mobile variant, simply by 7nmFinFET or even more briefly by 7FF. At the beginning of 2019, TSMC was advertising N7+, N7, and N6 as its leading edge technologies. As of June 2020, TSMC is the manufa
+
+[WIKI_catl_para13] hits={} customer_link=True
+   Later that year, the company announced its Shenxing LFP battery. The cathode of Shenxing LFP is fully nano-crystallized, which accelerates ion movement and the response to charging signals. The anode's second-generation fast-ion ring technology increases the number of intercalation channels and shortens the intercalation distance. Its superconducti
+
+[WIKI_2020_2023_global_chip_shortage_para23] hits={'chip': 1, 'shortage': 1} customer_link=False
+   During the COVID-19 pandemic, cinemas and theaters were closed to prevent the spread of the virus, leading many people to turn to home entertainment during periods of self-isolation, which increased the demand for video game consoles. With the release of the ninth generation of video game consoles coinciding with the pandemic, demand increased even
+
+[WIKI_tsmc_para4] hits={'semiconductor': 1} customer_link=False
+   Most fabless semiconductor companies such as AMD, Apple, ARM, Broadcom, Marvell, MediaTek, Qualcomm, and Nvidia are customers of TSMC, as are emerging companies such as Allwinner Technology, HiSilicon, Spectra7, and UNISOC. Programmable logic device companies Xilinx and previously Altera also make or made use of TSMC's foundry services. Some integr
+
+[WIKI_2020_2023_global_chip_shortage_para29] hits={'semiconductor': 1, 'chip': 1} customer_link=False
+   In March 2023, the Japanese government intends to impose restrictions on the export of computer chip-making equipment. This move follows similar actions previously taken by the Netherlands and the US. It is expected to take effect in July 2023. However, Yasutoshi Nishimura, Japanese trade minister, emphasized that this plan is not related to that o
+
+[WIKI_tsmc_para5] hits={'chip': 1} customer_link=False
+   TSMC has a global capacity of about thirteen million 300 mm-equivalent wafers per year as of 2020 and produces chips for customers with process nodes from 2 microns to 3 nanometres. TSMC was the first foundry to market 7-nanometre and 5-nanometre (used by the 2020 Apple A14 and M1 SoCs, the MediaTek Dimensity 8100, and AMD Ryzen 7000 series process
