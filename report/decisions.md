@@ -135,3 +135,25 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 | SEC 10-K       | HTML      | 280 paragraphs | 38,887 | 43.9 % |
 | Wikipedia      | HTML      | 61 paragraphs  | 5,866  | 6.6 %  |
 | **Total**      | 3 formats | 452 units      | 88,656 |        |
+
+## D8. Storage, chunking and duplicate detection (Req A)
+
+- **Storage (`ingest/db.py`, `ingest/build_db.py`):** SQLite `data/autotrace.db` with
+  `documents` (one row per citable unit: recall, report page, 10-K paragraph, Wikipedia
+  paragraph; fields doc_id, source, title, company, period, published, url, licence, text)
+  and `chunks`. Two dates: `period` = year the text is about, `published` = source date.
+- **Incremental:** `add_document()` skips an existing doc_id; a second run added 0 documents.
+  New uploads use the same function, with no rebuild.
+- **Chunking:** 128-word windows, 32-word overlap (128 words ~ 170 tokens < MiniLM's 256 limit).
+  Result: 452 documents -> 1,025 chunks (reports 374, SEC 465, NHTSA 113, Wikipedia 73).
+  Correction to D1: 51 of 62 recalls now have 2 chunks. Chunk size is tested in Req G.
+- **Near-duplicates (`ingest/dedup.py`):** Jaccard similarity of word 5-gram shingles;
+  MinHash (128 hash functions) + LSH for candidates, each verified with the exact Jaccard;
+  threshold 0.8. Pairs are recorded in table `duplicates`, not deleted.
+- **Evidence:** brute force over all 101,926 pairs = ground truth: 60 pairs >= 0.8 (27 exact),
+  all SEC FY2022 -> FY2021 repeats; none in NHTSA, PDF or Wikipedia.
+  LSH found 57/60 (recall 95 %), 0 false pairs; misses are pairs near the threshold.
+  Time 0.55 s (LSH) vs 0.96 s (brute force); brute force grows with n^2
+  (~13 h at 100k documents), LSH grows linearly.
+- **Why keep duplicates:** a repeated paragraph with updated figures shows a difference in
+  reporting period (Req E), not a contradiction.

@@ -1,0 +1,17 @@
+documents: 452   pairs compared by brute force: 101,926
+pairs with Jaccard >= 0.5: 112   >= 0.7: 79   >= 0.8: 60   = 1.0 (exact): 27
+LSH found 57 of 60 true pairs (recall 95%), false pairs: 0
+time: LSH 0.55 s   brute force 0.97 s
+
+duplicate pairs by source:
+   sec_10k                        57
+
+examples (newer -> older, Jaccard):
+   VC2022_para120  ->  VC2021_para123   0.83
+   VC2022_para236  ->  VC2021_para238   0.83
+   APTV2022_para12  ->  APTV2021_para10   0.84
+   APTV2022_para540  ->  APTV2021_para230   0.85
+   APTV2022_para540  ->  APTV2021_para90   0.86
+   APTV2022_para88  ->  APTV2021_para520   0.86
+   APTV2022_para87  ->  APTV2021_para89   0.86
+   VC2022_para391  ->  VC2021_para390   0.86
