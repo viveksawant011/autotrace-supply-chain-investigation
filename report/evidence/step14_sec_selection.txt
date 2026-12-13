@@ -1,0 +1,45 @@
+filing                  paras    words  kept  kept words  disrupt  customer
+aptv_10k_2021.htm         674   62,620    45       6,946       43         4
+aptv_10k_2022.htm         709   65,555    42       6,031       41         1
+bwa_10k_2021.htm          588   46,125    20       2,778       18         2
+bwa_10k_2022.htm          606   48,325    19       2,698       16         3
+lea_10k_2021.htm          641   48,620    19       2,844       17         3
+lea_10k_2022.htm          616   48,673    20       3,492       18         2
+vc_10k_2021.htm           436   34,206    36       3,677       32         4
+vc_10k_2022.htm           435   32,744    38       3,867       33         5
+nxpi_10k_2021.htm         558   44,676    21       3,079       21         0
+nxpi_10k_2022.htm         567   44,677    20       3,475       19         1
+
+Total kept: 280 paragraphs, 38,887 words
+
+===== 10 random kept paragraphs (judge: relevant yes/no) =====
+
+[VC2021_para8] hits={} customer_link=True
+   Visteon Corporation (the "Company" or "Visteon") a global automotive technology company serving the mobility industry, dedicated to creating more enjoyable, connected, and safe driving experiences. Our platforms leverage proven, scalable hardware and software solutions that enable the digital, electric, and autonomous evolution of our global automo
+
+[APTV2022_para244] hits={'semiconductor': 2} customer_link=False
+   Furthermore, existing free trade laws and regulations, such as the United States-Mexico-Canada Agreement, provide certain beneficial duties and tariffs for qualifying imports and exports, subject to compliance with the applicable classification and other requirements. Changes in laws or policies governing the terms of trade, and in particular incre
+
+[VC2022_para28] hits={} customer_link=True
+   The Company's ultimate customers are global vehicle manufacturers including BMW, Ford, Geely, General Motors, Honda, Jaguar/Land Rover, Mahindra, Mazda, Mercedes-Benz, Mitsubishi, Nissan, Renault, Stellantis, Tata, Toyota, and Volkswagen.
+
+[APTV2021_para206] hits={'disruption': 1} customer_link=False
+   ◦Generating $1,189 million of operating income or $1,230 million of adjusted operating income and cash flow from operations of $1.2 billion, despite supply chain disruptions and material inflation; and
+
+[APTV2021_para284] hits={'semiconductor': 2, 'shortage': 1, 'disruption': 2} customer_link=False
+   As noted in the table above, Adjusted Operating Income for the year ended December 31, 2021 as compared to the year ended December 31, 2020 was impacted by volume and contractual price reductions, including product mix and operational performance. Our operational performance for the year ended December 31, 2021 includes approximately $260 million o
+
+[NXPI2022_para132] hits={'shortage': 1, 'disruption': 2} customer_link=False
+   Our manufacturing operations depend on deliveries of equipment and materials in a timely manner and, in some cases, on a just-in-time basis. From time to time, suppliers may extend lead times, limit the amounts supplied to us or increase prices due to capacity constraints or other factors. Supply disruptions may also occur due to shortages in criti
+
+[APTV2022_para53] hits={'semiconductor': 1, 'shortage': 2} customer_link=False
+   We procure our raw materials from a variety of suppliers around the world. Generally, we seek to obtain materials in the region in which our products are manufactured in order to minimize transportation and other costs. The most significant raw materials we use to manufacture our products include copper and resins. As of December 31, 2022, we have 
+
+[VC2021_para129] hits={'semiconductor': 1, 'shortage': 1} customer_link=False
+   attributable to the euro, Brazilian real, and Chinese renminbi. Net engineering costs, excluding currency, decreased cost of sales by $20 million. Unfavorable cost performance, design changes and other increased cost of sales by $27 million primarily due supply chain and material cost impacts associated with the worldwide semiconductor supply short
+
+[APTV2021_para233] hits={'semiconductor': 1, 'shortage': 1, 'disruption': 1} customer_link=False
+   Economic conditions. Our business is directly related to automotive sales and automotive vehicle production by our customers. Automotive sales depend on a number of factors, including global and regional economic conditions. Global automotive vehicle production increased 2% (flat on an Aptiv weighted market basis, which represents global vehicle pr
+
+[NXPI2021_para196] hits={'disruption': 1} customer_link=False
+   Revenue for 2021 was $11,063 million as compared to the $8,612 million reported in 2020, an increase of $2,451 million or an increase of 28.5% year-on-year, as a result of resurgent growth across all of the Company’s four focus end markets, with substantial growth in our strategic focused Automotive and Industrial & IoT end markets. The growth NXP 

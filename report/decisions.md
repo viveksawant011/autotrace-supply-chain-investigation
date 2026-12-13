@@ -80,3 +80,32 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **2025 reports:** kept (15 pages) to provide a later reporting period (Req E).
 - **Provenance:** `data/metadata/pdf_catalogue.csv` (URL, fiscal year, publication date,
   retrieval date, licence).
+
+## D6. SEC 10-K filings (supplier -> OEM links, chip-shortage detail)
+
+- **What:** 10-K filings FY2021 and FY2022 of Aptiv, BorgWarner, Lear, Visteon (suppliers)
+  and NXP (automotive chip maker): 10 filings, downloaded from SEC EDGAR with
+  `ingest/collect_sec.py`. Provenance in `data/metadata/sec_catalogue.csv`
+  (CIK, accession number, period end, filing date, URL, retrieval date).
+- **Why:** German OEMs do not file 10-Ks. US suppliers do, and their 10-Ks name their
+  customers (e.g. Visteon: BMW, Ford, GM, Mercedes-Benz, Volkswagen) and describe the
+  semiconductor shortage, sometimes with figures. NHTSA has no supplier links (D1).
+- **HTML -> text (`ingest/extract_sec.py`):** delete hidden XBRL data (`display:none`);
+  line break after block elements (p, div, tr, li), so each paragraph = one line;
+  keep paragraphs with >= 25 words.
+- **Selection rule (paragraph level):** keep if
+  (a) a D5 disruption term AND a supply context word (supply, supplier, production), or
+  (b) "customer(s)" AND an OEM name.
+- **Error analysis that shaped the rule:**
+  - "NXP Semiconductors" counted as a topic hit -> company name ignored when counting
+    (NXP kept paragraphs 90 -> 49 per year).
+  - "disruption" in cybersecurity paragraphs and "semiconductor companies" (industry name)
+    -> supply-context requirement (394 -> 280 paragraphs).
+- **Evidence (`report/evidence/step14_sec_selection.txt`):** 280 of 5,830 paragraphs kept
+  (38,887 of 476,221 words); 25 customer-link paragraphs.
+- **Precision check:** 10 random kept paragraphs, new seed (7), so not the paragraphs used
+  to design the rule: 8/10 relevant = 80 % (95 % Wilson CI 49-94 %). Both misses borderline.
+- **Limitation:** recall not measured (dropped paragraphs not labelled). Keyword rules cannot
+  separate word senses; the transformer components later address this.
+- **Note for Req A:** FY2021 and FY2022 filings repeat many risk-factor paragraphs almost
+  verbatim. These are real near-duplicates for the duplicate detector.
