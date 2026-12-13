@@ -43,15 +43,18 @@ def normalise(line):
 
 def page_text_and_margin(page):
     """Return (lines, margin_lines) for one page.
-    lines        : the page text in content-stream order with de-hyphenation (method B).
-    margin_lines : lines of text blocks lying entirely inside the top/bottom margin band.
-    (De-hyphenation only works in "text" mode, so positions come from a second, "blocks" read.)"""
+    lines        : page text in content-stream order with de-hyphenation (method B).
+    margin_lines : the LINES whose own position is inside the top/bottom margin band."""
     lines = [ln.strip() for ln in page.get_text("text", flags=FLAGS).splitlines() if ln.strip()]
     height = page.rect.height
     margin_lines = collections.Counter()
-    for x0, y0, x1, y1, text, _block_no, _type in page.get_text("blocks", flags=FLAGS):
-        if y1 <= MARGIN * height or y0 >= (1 - MARGIN) * height:
-            margin_lines.update(ln.strip() for ln in text.splitlines() if ln.strip())
+    for block in page.get_text("dict", flags=FLAGS)["blocks"]:
+        for line in block.get("lines", []):            # image blocks have no "lines"
+            y0, y1 = line["bbox"][1], line["bbox"][3]
+            if y1 <= MARGIN * height or y0 >= (1 - MARGIN) * height:
+                text = "".join(span["text"] for span in line["spans"]).strip()
+                if text:
+                    margin_lines[text] += 1
     return lines, margin_lines
 
 

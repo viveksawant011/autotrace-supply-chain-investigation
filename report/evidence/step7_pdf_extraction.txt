@@ -1,0 +1,71 @@
+
+=== bmw_report_2022.pdf (BMW, FY2022) -> data/processed/pdf_pages/bmw_report_2022_pages.json
+pages=343  words=168,159  median words/page=478  near-empty pages (<50 words)=2
+boilerplate patterns=10  line occurrences removed=2,868 (8.4 per page)  numeric-only lines kept=11,625
+glued-column lines=6/30238 (0.0%)
+pages Step-3 rule would keep=97  pages with 'semiconductor'=19
+top boilerplate patterns (check none is real content):
+    341 pages | combined management report
+    341 pages | bmw group report #
+    341 pages | to our stakeholders
+    341 pages | #
+    341 pages | remuneration report
+    341 pages | other information
+    341 pages | group financial statements
+    341 pages | responsibility statement and auditor’s report
+     85 pages | notes to the group financial statements
+     38 pages | ii. remuneration of the members of the board of management
+glued-column examples:
+    p69: 2   Consumption and Carbon Disclosures.
+    p95: high-power charging network.   Expanding charging infrastructure
+    p99: 5   Glossary
+
+=== bmw_report_2025.pdf (BMW, FY2025) -> data/processed/pdf_pages/bmw_report_2025_pages.json
+pages=434  words=233,699  median words/page=535  near-empty pages (<50 words)=6
+boilerplate patterns=10  line occurrences removed=3,707 (8.5 per page)  numeric-only lines kept=11,540
+glued-column lines=16/36213 (0.0%)
+pages Step-3 rule would keep=158  pages with 'semiconductor'=2
+top boilerplate patterns (check none is real content):
+    432 pages | combined management report
+    432 pages | bmw group report #
+    432 pages | #
+    432 pages | remuneration report
+    432 pages | other information
+    432 pages | group financial statements
+    432 pages | to our stakeholders
+    432 pages | responsibility statement and auditor’s report
+    158 pages | sustainability statement
+     84 pages | notes to the group financial statements
+glued-column examples:
+    p103: Upstream material              Own operations material              Downstream material             
+    p108: 30%  |        70%    10 representatives each from shareholders and employees
+    p108: 14%  |        86%
+
+=== continental_report_2022.pdf (CONTINENTAL, FY2022) -> data/processed/pdf_pages/continental_report_2022_pages.json
+pages=227  words=120,420  median words/page=488  near-empty pages (<50 words)=4
+boilerplate patterns=4  line occurrences removed=379 (1.7 per page)  numeric-only lines kept=6,933
+glued-column lines=65/19573 (0.3%)
+pages Step-3 rule would keep=48  pages with 'semiconductor'=13
+top boilerplate patterns (check none is real content):
+    217 pages | #
+     95 pages | continental ag # annual report consolidated financial statements notes to the consolidated
+     29 pages | continental ag # annual report management report economic report
+     28 pages | continental ag # annual report management report corporate profile
+glued-column examples:
+    p7: Continental AG   2022 Annual Report   To Our Shareholders   Chairman’s Letter
+    p8: Continental AG   2022 Annual Report   To Our Shareholders   Chairman’s Letter
+    p10: Continental AG   2022 Annual Report   To Our Shareholders   Continental Shares and Bonds
+
+=== continental_report_2025.pdf (CONTINENTAL, FY2025) -> data/processed/pdf_pages/continental_report_2025_pages.json
+pages=338  words=180,295  median words/page=515  near-empty pages (<50 words)=8
+boilerplate patterns=3  line occurrences removed=480 (1.4 per page)  numeric-only lines kept=7,371
+glued-column lines=147/25883 (0.6%)
+pages Step-3 rule would keep=74  pages with 'semiconductor'=1
+top boilerplate patterns (check none is real content):
+    328 pages | #
+     92 pages | continental ag # annual report consolidated financial statements notes to the consolidated
+     54 pages | continental ag # annual report management report sustainability report – environmental inf
+glued-column examples:
+    p7: Continental AG   2025 Annual Report   To Our Shareholders   Chairman’s Letter
+    p8: Continental AG   2025 Annual Report   To Our Shareholders   Chairman’s Letter
+    p10: Continental AG   2025 Annual Report   To Our Shareholders   Continental Shares and Bonds

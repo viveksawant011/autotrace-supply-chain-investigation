@@ -1,0 +1,67 @@
+# AutoTrace – Decision log
+
+Each entry: what we decided, why, and the evidence (numbers we measured).
+
+## D1. NHTSA recall source (dataset, Req A)
+
+- **What:** 62 recall campaigns from the NHTSA Recalls API for 5 German makes
+  (BMW 13, Mercedes 13, VW 13, Audi 13, Porsche 10). One JSON file per campaign.
+  Provenance (source URL, retrieval date) in `data/metadata/nhtsa_catalogue.csv`.
+- **Why:** public domain, structured, dated (supports temporal queries).
+- **Evidence (`ingest/audit_nhtsa.py`):** 0 missing files, 0 duplicate campaigns.
+  Summary/Consequence/Remedy filled in 100 % of records, Notes in 79 %.
+  Length: 141.8 ± 33.7 words per record (median 134.5, max 260).
+- **Consequences:**
+  - Records are short, so one recall = one chunk (no splitting needed).
+  - 0 of 62 records mention a supplier or semiconductors, so supplier links
+    and the chip-shortage story must come from the reports, SEC filings and press.
+- **Limitations:** no "units affected" field; one model stored per record although a
+  campaign can cover many models; dates are dd/mm/yyyy and must be converted.
+
+## D2. Corpus hygiene
+
+- **What:** `data/raw/` contains only catalogued documents. 4 stray JSON files were
+  moved to `data/scratch/` (including `automotive_recalls.json`: 37 records, no
+  provenance). Exploratory scripts moved to `scratch/`.
+- **Why:** stray files would be indexed as fake duplicates and cannot be cited.
+
+## D3. PDF text extraction: content-stream order + de-hyphenation (method B)
+
+- **What:** `page.get_text("text", flags=TEXT_DEHYPHENATE | TEXT_MEDIABOX_CLIP)`.
+- **Why:** annual reports use multiple columns; sorting text by position mixes columns.
+- **Evidence (4 semiconductor pages, `report/evidence/step4_extraction_comparison.txt`):**
+
+  | Method                         | Glued-column lines | Split words | ms/page |
+  | ------------------------------ | ------------------ | ----------- | ------- |
+  | A: sort=True                   | 43.6 %             | 14          | 21      |
+  | **B: stream + de-hyphenation** | **1.1 %**          | **0**       | **2**   |
+  | C: pymupdf4llm (layout)        | 3.1 %              | 0           | 744     |
+
+  C also dropped text ("Price increases for…") and ran OCR (not reproducible).
+
+- **Checked on all 1,342 pages:** glued-column lines 0.0–0.6 % per report.
+  De-hyphenation found 3 more "semiconductor" pages (32 → 35).
+- **No OCR needed:** only 20 of 1,342 pages (1.5 %) have < 50 words (charts/images).
+
+## D4. Header/footer removal: position + frequency
+
+- **Rule:** a line is removed only if (1) the line itself lies in the top or bottom
+  10 % of the page, and (2) it repeats on ≥ 10 % of the report's pages
+  (numbers replaced by `#` so page numbers match).
+- **How we got there:**
+  - v1, frequency only: also deleted table numbers ("12.4" and "3.7" both become `#.#`),
+    about 5,500 lines in BMW 2022.
+  - v2, block position: missed BMW 2025's navigation bar on 316 of 434 pages,
+    because PDF blocks grouped the header with the page title.
+  - v3, line position: correct.
+- **Evidence (`report/evidence/step7_pdf_extraction.txt`):** BMW 8.4–8.5 lines removed
+  per page (= the navigation bar); 6,900–11,600 numeric lines kept per report.
+- **Limitation:** Continental section headers of short sections (e.g. the 2-page
+  Chairman's Letter) are not removed; about one line on some pages.
+
+## Open decisions
+
+- PDFs are about 98.8 % of all words (702,573 vs 8,792 for NHTSA). We must select
+  relevant pages, or the reports will dominate retrieval.
+- Keep the 2025 reports? They give a different reporting period (useful for Req E),
+  but mention semiconductors on only 1–2 pages. Decide during page selection.
