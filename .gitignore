@@ -5,4 +5,5 @@ __pycache__/
 
 data/raw/
 data/processed/
-database/*.db
+database/*.dbdata/raw/pdf/
+data/scratch/
