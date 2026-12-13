@@ -65,3 +65,18 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   relevant pages, or the reports will dominate retrieval.
 - Keep the 2025 reports? They give a different reporting period (useful for Req E),
   but mention semiconductors on only 1–2 pages. Decide during page selection.
+
+## D5. PDF page selection
+
+- **What:** keep a page if it has >= 50 words and >= 2 hits of strong disruption terms
+  (semiconductor, chip, shortage, bottleneck, disruption, recall, battery cell).
+  "supplier"/"supply chain" are not used: they occur on most report pages (codes of conduct).
+- **Evidence (`report/evidence/step9_page_selection.txt`):** 49 of 1,342 pages kept (3.7 %).
+  Threshold sensitivity: >=1 -> 103 pages, >=2 -> 49, >=3 -> 27 (>=3 drops Continental 2025 entirely).
+  PDF words 702,573 -> 35,111; PDF share of the corpus 98.8 % -> 80.0 %.
+- **Eye-check (8 random kept pages, seed 42):** all 8 contain disruption terms in context,
+  but only ~3 are mainly about disruptions. Relevance is passage-level, so retrieval
+  works on chunks, not whole pages.
+- **2025 reports:** kept (15 pages) to provide a later reporting period (Req E).
+- **Provenance:** `data/metadata/pdf_catalogue.csv` (URL, fiscal year, publication date,
+  retrieval date, licence).

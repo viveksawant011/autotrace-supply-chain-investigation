@@ -1,0 +1,33 @@
+report                       pages   >=1   >=2   >=3   words kept (>= 2)
+bmw_report_2022.pdf            343    44    20     9   13,454
+bmw_report_2025.pdf            434    29    13     8   11,159
+continental_report_2022.pdf    227    23    14    10   9,140
+continental_report_2025.pdf    338     7     2     0   1,358
+
+PDF words kept: 35,111  -> PDF share of corpus: 80.0% (was 98.8 %)
+
+===== 8 random kept pages (judge: relevant yes/no) =====
+
+[continental_report_2022.pdf p76] hits={'semiconductor': 4, 'shortage': 1, 'bottleneck': 2}
+   In addition to the strong operating growth in volumes and mix, agreements reached with customers on price adjustments and to offset inflation-related effects had a positive impact on the sales performance of the Automotive group sector. Sales rose by 19.3% year-on-year to €18,321.6 million (PY: €15,
+
+[bmw_report_2022.pdf p71] hits={'semiconductor': 1, 'disruption': 1}
+   Results of operations of the Automotive segment Automotive segment revenues amounted to € 123,602 million (2021: € 95,476 million; + 29.5 %, currency-adjusted: + 24.1 %) and were therefore significantly higher than one year earlier. The main reason for the revenue growth reported was the full consol
+
+[bmw_report_2022.pdf p21] hits={'semiconductor': 1, 'bottleneck': 1}
+   First: You are investing in a company that is achieving profitable growth and gaining market share. The BMW Group remains on track for success, as you would expect from your Company. This held true once again in 2022, when we were able to sell a total of around 2.4 million vehicles. Even though the 
+
+[bmw_report_2022.pdf p133] hits={'shortage': 1, 'bottleneck': 1, 'disruption': 1, 'recall': 2}
+   Risks and opportunities relating to operations Risks and opportunities relating to production and technologies Plant downtime is the main risk affecting production. Disruptions to production may be caused by supplier bottlenecks, shortages of production resources such as gas or electricity and also 
+
+[bmw_report_2022.pdf p124] hits={'semiconductor': 1, 'shortage': 1, 'bottleneck': 2, 'disruption': 1}
+   International automobile markets In light of the challenging macroeconomic conditions, new registrations worldwide are expected to decrease slightly in 2023, with ongoing supply bottlenecks and geopolitical risks in particular continuing to exert a negative impact on the world’s markets. Taking thes
+
+[bmw_report_2022.pdf p111] hits={'semiconductor': 3, 'shortage': 1, 'bottleneck': 1, 'battery cell': 4}
+   Our commitment to upholding environmental and social ­standards as well as human rights in our raw materials supply chains is enshrined in the BMW Group Supplier Code of Conduct and the High-level commitment to sustainable natural rubber among ­others. The BMW Group Supplier Code of Conduct also req
+
+[bmw_report_2022.pdf p75] hits={'semiconductor': 1, 'shortage': 1}
+   COMME NTS O N T HE ­FI N A NC I A L STAT E M E N TS OF BMW AG Bayerische Motoren Werke Aktiengesellschaft (BMW AG), based in Munich, Germany, is the parent company of the BMW Group. The comments on the BMW Group and Automotive segment provided in earlier sections apply to BMW AG, unless presented di
+
+[bmw_report_2022.pdf p61] hits={'semiconductor': 1, 'bottleneck': 1}
+   The Automotive segment’s free cash flow includes operating cash flows from the fully consolidated entity BMW Brilliance with effect from 11 February 2022. The segment’s free cash flow came in at a record level of € 11,071 million at 31 December 2022. The main reason for the year-on-year increase was
