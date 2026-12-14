@@ -93,11 +93,13 @@ class MultiHop:
                                            "link_sentence": sentence, "exposure_evidence": chunks})
         else:
             for company in sorted(companies) or ["(no company)"]:
-                chunks = self.evidence_for(company, topic) if companies else []
-                plan["hops"].append({"sub_question": f"{company}: {topic}?", "found": chunks})
+                # pattern C: search with the real question; keep 4 candidates, the evidence builder ranks them
+                chunks = self.evidence_for(company, query, k=4) if companies else []
+                plan["hops"].append({"sub_question": f"{company}: {query}", "found": chunks})
                 if chunks:
                     plan["answer"].append({"entity": company, "exposure_evidence": chunks})
         return plan
+            
 
 
 if __name__ == "__main__":

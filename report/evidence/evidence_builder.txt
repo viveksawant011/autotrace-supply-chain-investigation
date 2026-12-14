@@ -1,0 +1,51 @@
+genuine-contradiction detection on 55 pairs:
+   NLI only             flagged 13  precision 0.538  recall 0.875  F1 0.667
+   NLI + reason check   flagged  7  precision 1.000  recall 0.875  F1 0.933
+dense index: 1025 vectors (0 newly encoded)
+
+QUESTION: What share of BorgWarner's sales came from Ford?   (multi-hop plan)
+   SUPPORTED FACTS
+     (0.55) Consolidated net sales to Ford (including its subsidiaries) were approximately 10%, 13% and 15% for the years   [BORGWARNER INC 10-K FY2021, paragraph 525]
+     (0.55) Consolidated net sales to Ford (including its subsidiaries) were approximately 13%, 10% and 13% for the years   [BORGWARNER INC 10-K FY2022, paragraph 546]
+     (0.49) Our worldwide sales in 2022 to Ford and Volkswagen constituted approximately 13% and 8% of our 2022 consolidat  [BORGWARNER INC 10-K FY2022, paragraph 136]
+     (0.56) Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for each of the years 2  [VISTEON CORP 10-K FY2021, paragraph 75]
+     (0.55) Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for each of the years 2  [VISTEON CORP 10-K FY2022, paragraph 76]
+   CONFLICTING EVIDENCE
+     not a contradiction: different period (NLI 0.97)
+       A: Consolidated net sales to Ford (including its subsidiaries) were approximately 10%, 13% an [BORGWARNER INC 10-K FY2021, paragraph 525]
+       B: Consolidated net sales to Ford (including its subsidiaries) were approximately 13%, 10% an [BORGWARNER INC 10-K FY2022, paragraph 546]
+     not a contradiction: different entity (NLI 0.71)
+       A: Consolidated net sales to Ford (including its subsidiaries) were approximately 13%, 10% an [BORGWARNER INC 10-K FY2022, paragraph 546]
+       B: Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for [VISTEON CORP 10-K FY2021, paragraph 75]
+     not a contradiction: different entity (NLI 0.86)
+       A: Consolidated net sales to Ford (including its subsidiaries) were approximately 13%, 10% an [BORGWARNER INC 10-K FY2022, paragraph 546]
+       B: Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for [VISTEON CORP 10-K FY2022, paragraph 76]
+     not a contradiction: different entity (NLI 0.75)
+       A: Our worldwide sales in 2022 to Ford and Volkswagen constituted approximately 13% and 8% of [BORGWARNER INC 10-K FY2022, paragraph 136]
+       B: Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for [VISTEON CORP 10-K FY2022, paragraph 76]
+     not a contradiction: different period (NLI 0.88)
+       A: Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for [VISTEON CORP 10-K FY2021, paragraph 75]
+       B: Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for [VISTEON CORP 10-K FY2022, paragraph 76]
+   INFERRED
+   MISSING INFORMATION
+   UNCERTAINTY
+
+QUESTION: Which carmakers could be hit if Aptiv runs short of chips?   (multi-hop plan)
+   SUPPORTED FACTS
+     (0.40) Customer concentrations—As reflected in the table below, net sales to General Motors (“GM”), Stellantis N.V. (  [Aptiv PLC 10-K FY2022, paragraph 452]
+     (0.37) Customer concentrations—As reflected in the table below, net sales to Stellantis N.V. (“Stellantis”), Volkswag  [Aptiv PLC 10-K FY2021, paragraph 438]
+     (0.43) Other major automakers that also formed partnership deals with semiconductor suppliers include Ford with Globa  [Wikipedia: 2020–2023 global chip shortage, paragraph 35]
+     (0.42) Chip manufacturers had more commitments from the IT sector, which reduced capacity for car chips.  [Wikipedia: 2020–2023 global chip shortage, paragraph 20]
+     (0.37) In February 2023, General Motors reached a deal with chipmaker GlobalFoundries to dedicate part of an upstate   [Wikipedia: 2020–2023 global chip shortage, paragraph 35]
+   CONFLICTING EVIDENCE
+     not a contradiction: different period (NLI 0.98)
+       A: Customer concentrations—As reflected in the table below, net sales to General Motors (“GM” [Aptiv PLC 10-K FY2022, paragraph 452]
+       B: Customer concentrations—As reflected in the table below, net sales to Stellantis N.V. (“St [Aptiv PLC 10-K FY2021, paragraph 438]
+   INFERRED
+     General Motors may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.  cites ['APTV2021_para49_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0', 'WIKI_2020_2023_global_chip_shortage_para20_c0']
+     Stellantis may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.  cites ['APTV2021_para438_c0', 'WIKI_2020_2023_global_chip_shortage_para20_c1']
+     Ford may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.  cites ['APTV2022_para452_c0', 'WIKI_2020_2023_global_chip_shortage_para20_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0']
+   MISSING INFORMATION
+     No exposure evidence found for Volkswagen
+   UNCERTAINTY
+     Best evidence is only a weak match (similarity 0.40).
