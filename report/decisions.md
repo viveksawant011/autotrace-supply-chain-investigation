@@ -443,3 +443,33 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   - Conflict tagger: no "different object" reason; two different recalls of one company/year -> "genuine".
 - **Statistics:** 54 questions -> roughly +/-12 points 95 % interval; abstention rests on 6 questions.
 - **Metric caveat:** token F1 (0.30) is depressed by long source sentences vs short references.
+
+## D24. Post-hoc fixes after the official evaluation (clearly NOT the frozen result)
+
+Changes made after seeing the D23 test results, each targeting one diagnosed failure cause.
+They are tuned on the test set, so these numbers are optimistic and are reported next to D23, not instead.
+
+- **Fix 1 (`reasoning/pipeline.py`):** decomposition adds chunks to the routed search instead of replacing it
+  (D23: all 7 false abstentions and 10/17 citation misses were on the decomposition path).
+- **Fix 2 (`reasoning/decomposer.py`):** hop 2 searches "<partner> <question>" instead of a fixed topic.
+- **Fix 3 (`reasoning/verifier.py`):** coverage also requires the question's topic terms (stemmed, minus generic
+  question words) in the verified facts (catches Honda, "aerospace").
+- **Reproducibility bug:** the entity retriever returned tied scores in set order, which Python randomises per run
+  (entity R@10 0.361 vs 0.333 between runs). Fixed: ties broken by chunk_id (`retrieval/entity.py`).
+  The frozen D23 numbers contain this small variance.
+- **Results, full system (`report/evidence/eval_results_posthoc.txt`):**
+
+  | Metric                     | Frozen (D23)  | Post-hoc      |
+  | -------------------------- | ------------- | ------------- |
+  | Answered (54 answerable)   | 0.870         | 0.963         |
+  | Unanswerable abstained     | 3/6           | 4/6           |
+  | Ref recall                 | 0.540         | 0.672         |
+  | Cite hit                   | 0.685         | 0.796         |
+  | System R@10 / nDCG@10      | 0.657 / 0.527 | 0.778 / 0.608 |
+  | False genuine conflict (8) | 2/8           | 2/8           |
+
+- **Ablations after the fixes:** no decomposition = full (decomposition adds plan, inferences and missing items,
+  not better facts); no router slightly better (cite hit 0.833) -> the simple hybrid remains the strongest
+  retriever; no verifier: 0/6 abstentions, 0.24 s vs 0.95 s per question (verifier = ~72 % of runtime).
+- **Still open:** 2/6 unanswerable answered; semantic cite hit 0.60; conflict tagger lacks a "different object"
+  reason (2/8 false genuine).

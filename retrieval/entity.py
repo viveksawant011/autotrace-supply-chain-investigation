@@ -56,7 +56,8 @@ class EntityRetriever:
                        UNION SELECT c.chunk_id FROM chunks c JOIN documents d ON d.doc_id = c.doc_id
                        WHERE d.period = ?""", (y, str(y))):
                 scores[cid] += 1
-        return scores.most_common(k)
+        # deterministic: ties broken by chunk_id (set order changes between Python runs)
+        return sorted(scores.items(), key=lambda x: (-x[1], x[0]))[:k]
 
     def facts(self, company):
         """Stored relations of a company: (subject, relation, object, number of chunks)."""

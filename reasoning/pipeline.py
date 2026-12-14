@@ -30,12 +30,13 @@ class AutoTrace:
         t = {}
         start = time.perf_counter()
         intent, prob = self.router.intent.predict(query) if self.router.intent else ("-", 0.0)
-        plan = None
+        plan, chunks = None, []
         if decompose and intent == "multi_hop":            # decomposition independent of the router ablation
             plan = self.multihop.run(query)
             chunks = [c for a in plan["answer"] for c in [a.get("link_evidence")] + a["exposure_evidence"] if c]
-        else:
-            chunks = [cid for cid, _, _ in self.router.search(query, k=k, strategy=strategy)[1]]
+        # post-hoc fix 1 (after D23): decomposition ADDS evidence, it never replaces normal retrieval
+        routed = [cid for cid, _, _ in self.router.search(query, k=k, strategy=strategy)[1]]
+        chunks += [c for c in routed if c not in chunks]
         t["retrieval"] = time.perf_counter() - start
 
         start = time.perf_counter()

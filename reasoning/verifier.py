@@ -16,6 +16,7 @@ import sqlite3
 import sys
 
 sys.path.insert(0, "retrieval")
+from bm25 import tokenize                       # noqa: E402
 from entity import parse_query                  # noqa: E402  (also puts ingest/ on the path)
 from nli import NLI                             # noqa: E402
 from relations import canonical_of              # noqa: E402
@@ -23,7 +24,9 @@ from relations import canonical_of              # noqa: E402
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
 SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 MIN_COVERAGE = 0.5
-
+# question words that say nothing about the topic (stemmed like BM25)
+GENERIC = set(tokenize("how much many what which when who why did do does percentage share total number "
+                       "year fiscal company companies during happen happened"))
 
 def numbers(text):
     return {n.replace(",", "") for n in NUMBER.findall(text)}
@@ -64,6 +67,12 @@ def coverage(query, verified, plan=None):
     checks += [any(str(y) in v["text"] or v.get("period") == str(y) for v in verified) for y in years]
     if plan:
         checks += [bool(h["found"]) for h in plan["hops"][1:]]
+    # post-hoc fix 3 (after D23): the question's topic terms must appear in the verified facts
+    # (catches companies outside the gazetteer, e.g. Honda, and asked attributes, e.g. "aerospace")
+    terms = set(tokenize(query)) - GENERIC - {str(y) for y in years}
+    if terms:
+        fact_terms = {t for v in verified for t in tokenize(v["text"])}
+        checks.append(len(terms & fact_terms) / len(terms))
     return sum(checks) / len(checks) if checks else 1.0
 
 

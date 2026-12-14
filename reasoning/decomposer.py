@@ -86,8 +86,9 @@ class MultiHop:
             plan["hops"].append({"sub_question": f"Who are the {direction} of {start}?",
                                  "found": {p: cid for p, (cid, _) in partners.items()}})
             for partner, (link_chunk, sentence) in partners.items():
-                chunks = self.evidence_for(partner, topic, exclude_doc=self.doc_of(link_chunk))
-                plan["hops"].append({"sub_question": f"{partner}: {topic}?", "found": chunks})
+                # post-hoc fix 2 (after D23): search with the real question, not a fixed topic
+                chunks = self.evidence_for(partner, query, exclude_doc=self.doc_of(link_chunk))
+                plan["hops"].append({"sub_question": f"{partner}: {query}", "found": chunks})
                 if chunks:                                   # both hops, two documents -> keep
                     plan["answer"].append({"entity": partner, "link_evidence": link_chunk,
                                            "link_sentence": sentence, "exposure_evidence": chunks})
