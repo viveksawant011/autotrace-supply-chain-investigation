@@ -1,0 +1,17 @@
+claims: 80  (dev 41, test 39); positive class = unsupported
+
+method                   threshold (dev)  precision  recall     F1  accuracy   <- TEST
+NLI only                            0.95      0.938   1.000  0.968     0.949
+numbers+entities only               0.05      1.000   0.900  0.947     0.923
+combined                            0.05      1.000   1.000  1.000     1.000
+
+threshold sweep for 'combined' on DEV (F1 for unsupported):
+   0.05:0.98  0.15:0.98  0.25:0.98  0.35:0.98  0.45:0.98  0.55:0.98  0.65:0.98  0.75:0.98  0.85:0.98  0.95:0.98
+
+combined verifier on TEST, accuracy per claim type (threshold 0.05):
+   verbatim         9/9
+   number_changed   11/11
+   entity_swapped   11/11
+   wrong_citation   8/8
+
+errors of the combined verifier on TEST:

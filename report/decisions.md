@@ -377,3 +377,32 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   similarities); missing-company check ignored the document's company ("the Company"); pattern C of the
   decomposer searched a fixed topic instead of the question and kept too few chunks (now 4).
 - **Failure noted:** the intent model routes "What share of BorgWarner's sales came from Ford?" to multi_hop.
+
+## D21. Verifier (Req F)
+
+- **What (`reasoning/verifier.py`):** per claim, three independent checks (no LLM self-grading):
+  NLI entailment of the claim by its cited chunk (max over the whole chunk and each of its sentences),
+  number match (all claim numbers in the chunk), entity match (all claim companies in the chunk text or
+  its document's company). Score = entailment if both rule checks pass, else 0; unsupported if score < 0.5.
+  Answer level: coverage of asked companies / years / multi-hop sub-questions; abstain if no verified
+  claim or coverage < 0.5.
+- **Evaluation set (`data/claims/claims.csv`, `evaluation/make_claims.py`):** 80 claims by controlled
+  perturbation: 20 verbatim (supported), 20 number_changed, 20 entity_swapped, 20 wrong_citation
+  (unsupported); 2 wrong citations relabelled supported after manual review. Split dev 41 / test 39
+  (stable crc32 hash); threshold chosen on dev.
+- **Findings:** (1) trimmed claims (first 75 % of a sentence) were fragments NLI could not entail ->
+  replaced by whole sentences. (2) Even verbatim claims got entailment ~0 with the whole chunk as premise
+  (7/9 rejected): the NLI model is trained on short premises -> sentence-level max entailment.
+- **Results on TEST (`report/evidence/verifier.txt`):**
+
+  | Method                    | Precision | Recall | F1    |
+  | ------------------------- | --------- | ------ | ----- |
+  | NLI only (threshold 0.95) | 0.938     | 1.000  | 0.968 |
+  | Numbers + entities only   | 1.000     | 0.900  | 0.947 |
+  | Combined                  | 1.000     | 1.000  | 1.000 |
+
+  Dev F1 0.98 for all thresholds 0.05-0.95 (bimodal scores); 0.5 used in the system.
+
+- **Limitation:** 39/39 has a 95 % CI of 91-100 %; perturbations are easy (impossible years, verbatim
+  supported claims); paraphrased claims are not tested. Abstention is evaluated on the unanswerable
+  queries of the evaluation set.
