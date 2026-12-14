@@ -1,0 +1,36 @@
+dense index: 1025 vectors (0 newly encoded)
+
+query: 20V601000   ->  type: exact  weights: {'bm25': 1.0, 'dense': 0.3, 'entity': 0.0}
+   0.0207  NHTSA_20V601000_c0                     bm25#1, dense#10             NHTSA recall 20V601000
+   0.0049  NHTSA_20V504000_c0                     dense#1                      NHTSA recall 20V504000
+   0.0048  NHTSA_22V086000_c0                     dense#2                      NHTSA recall 22V086000
+   0.0048  NHTSA_22V861000_c0                     dense#3                      NHTSA recall 22V861000
+   0.0047  NHTSA_21V096000_c0                     dense#4                      NHTSA recall 21V096000
+
+query: Which suppliers serve BMW?   ->  type: relational  weights: {'bm25': 0.5, 'dense': 1.0, 'entity': 2.0}
+   0.0473  VC2022_para28_c0                       dense#9, entity#1            VISTEON CORP 10-K FY2022, paragraph 28
+   0.0435  BMW2022_p104_c3                        dense#7, entity#10           BMW Group Report 2022, p. 104
+   0.0409  BMW2022_p132_c6                        dense#12, entity#14          BMW Group Report 2022, p. 132
+   0.0403  BMW2022_p110_c3                        bm25#38, dense#48, entity#17 BMW Group Report 2022, p. 110
+   0.0387  BMW2022_p124_c7                        dense#23, entity#15          BMW Group Report 2022, p. 124
+
+query: What happened to Renesas in 2021?   ->  type: temporal  weights: {'bm25': 1.0, 'dense': 1.0, 'entity': 0.7}
+   0.0430  WIKI_renesas_electronics_para42_c0     bm25#4, dense#1, entity#4    Wikipedia: Renesas Electronics, paragraph 42
+   0.0429  WIKI_renesas_electronics_para16_c0     bm25#2, dense#2, entity#6    Wikipedia: Renesas Electronics, paragraph 16
+   0.0424  WIKI_2020_2023_global_chip_shortage_para15_c0 bm25#1, dense#9, entity#1    Wikipedia: 2020–2023 global chip shortage, pa
+   0.0421  WIKI_renesas_electronics_para1_c0      bm25#7, dense#3, entity#2    Wikipedia: Renesas Electronics, paragraph 1
+   0.0414  WIKI_renesas_electronics_para32_c0     bm25#8, dense#4, entity#3    Wikipedia: Renesas Electronics, paragraph 32
+
+query: airbag recall   ->  type: semantic  weights: {'bm25': 1.0, 'dense': 1.0, 'entity': 0.0}
+   0.0328  BMW2025_p321_c3                        bm25#1, dense#1              BMW Group Report 2025, p. 321
+   0.0320  NHTSA_19V218000_c0                     bm25#2, dense#3              NHTSA recall 19V218000
+   0.0284  BMW2025_p321_c2                        bm25#4, dense#18             BMW Group Report 2025, p. 321
+   0.0279  BMW2022_p205_c3                        bm25#3, dense#23             BMW Group Report 2022, p. 205
+   0.0278  NHTSA_21V159000_c0                     bm25#22, dense#4             NHTSA recall 21V159000
+
+query: chip crisis hits carmakers   ->  type: semantic  weights: {'bm25': 1.0, 'dense': 1.0, 'entity': 0.0}
+   0.0318  WIKI_2021_2023_global_supply_chain_crisis_para2_c0 bm25#2, dense#4              Wikipedia: 2021–2023 global supply chain cris
+   0.0313  WIKI_2020_2023_global_chip_shortage_para6_c0 bm25#3, dense#5              Wikipedia: 2020–2023 global chip shortage, pa
+   0.0292  WIKI_2020_2023_global_chip_shortage_para5_c0 bm25#18, dense#1             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0292  WIKI_2020_2023_global_chip_shortage_para20_c0 bm25#15, dense#3             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0277  WIKI_2020_2023_global_chip_shortage_para35_c0 bm25#16, dense#9             Wikipedia: 2020–2023 global chip shortage, pa

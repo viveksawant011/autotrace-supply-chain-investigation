@@ -259,3 +259,29 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   - "20V601000": BM25 finds the exact recall at rank 1; dense does not (an ID has no meaning).
   - "Renesas fire microcontroller": BM25 ranks the fire paragraph 1st, dense 3rd.
 - **Conclusion:** complementary strengths -> the router combines retrievers (D14).
+
+## D14. Entity / date retrieval (Req B)
+
+- **What (`retrieval/entity.py`):** the query is parsed by rules for companies (NER gazetteer, D10),
+  years (regex) and relation words. Score per chunk: +1 per company mentioned or owning the document
+  ("the Company" fix), +1 per year mentioned or reported on (`period`), +2 per stored supply relation
+  of that company when the query is relational. `facts()` returns stored triples (used for multi-hop).
+- **Observed (`report/evidence/entity.txt`):** "Renesas in 2021" -> fire paragraph rank 1; "Visteon's
+  customers" -> top 5 all Visteon customer paragraphs, facts list 7 OEMs. A recall relation
+  ("BMW recalls Toyota") scored for a supplier question -> fixed: only `supply` relations count.
+- **Limitation:** coarse integer scores -> many ties (e.g. all BMW 2022 pages score 2); topic words
+  are ignored. Strong for filtering, weak for ranking -> combined with BM25/dense by the router.
+
+## D15. Router + Reciprocal Rank Fusion (Req B)
+
+- **What (`retrieval/router.py`):** rule-based router -> query type (exact / relational / temporal /
+  semantic) -> weights per retriever; RRF: score = sum w_r / (60 + rank_r), top 50 per retriever.
+  Strategy toggle: auto, hybrid (BM25 + dense, equal weights = baseline), or one retriever.
+- **Why RRF:** uses ranks only, so BM25 scores, cosine similarities and entity points need no rescaling.
+- **Observed (`report/evidence/router.txt`):** "20V601000" rank 1 (exact route); chip-crisis and
+  airbag queries combine BM25 and dense hits.
+- **Failure found:** "Which suppliers serve BMW?" -> rank 1 was a BMW report page scoring 0.0319 from
+  three mediocre ranks (bm25#37, dense#30, entity#4), beating the entity retriever's #1 (0.0164).
+  RRF rewards agreement, even agreement at low ranks. Fix: relational weight for entity 1.0 -> 2.0.
+- **Limitation:** weights set by hand on demo queries; to be checked on a dev split, never on the
+  test queries. The intent classifier (Req C) will replace the routing rules.
