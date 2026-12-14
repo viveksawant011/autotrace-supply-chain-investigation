@@ -1,0 +1,5 @@
+index     vectors  build s  ms/query  recall@10 vs exact
+real flat          1025     0.00     0.074               1.000
+real HNSW          1025     0.03     0.050               1.000
+synth flat       100000     0.00     2.081               1.000
+synth HNSW       100000     1.85     0.103               0.863

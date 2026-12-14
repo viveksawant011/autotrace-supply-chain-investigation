@@ -1,0 +1,6 @@
+dense index: 1025 vectors (0 newly encoded)
+hybrid retrieval, document recall by depth k:
+   k=3   R@k 0.769
+   k=5   R@k 0.843
+   k=10  R@k 0.889
+   k=20  R@k 0.944

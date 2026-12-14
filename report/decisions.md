@@ -473,3 +473,21 @@ They are tuned on the test set, so these numbers are optimistic and are reported
   retriever; no verifier: 0/6 abstentions, 0.24 s vs 0.95 s per question (verifier = ~72 % of runtime).
 - **Still open:** 2/6 unanswerable answered; semantic cite hit 0.60; conflict tagger lacks a "different object"
   reason (2/8 false genuine).
+
+## D25 — Resource-constrained optimisation and final configuration (Req G)
+
+Evidence: report/evidence/grid_chunks.txt, grid_depth.txt, grid_ann.txt, grid_context.txt
+(54 answerable + 6 unanswerable frozen questions; retrieval quality at document level.)
+
+| Setting         | Options tested                           | Chosen               | Why                                                                                                                                                                                                                                                         |
+| --------------- | ---------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chunk size      | 128 / 256 / 512 words                    | **128 (overlap 32)** | MiniLM truncates 38% of 256-word and 33% of 512-word chunks (256-token limit); R@10 falls 0.889 → 0.880 → 0.870. Larger chunks are ~30% faster per query but lose recall.                                                                                   |
+| Embedding model | MiniLM (22M) vs bge-small (33M)          | **MiniLM**           | bge-small R@10 0.935 vs 0.889 (+0.046), but SE ≈ 0.041 at n=54 (~1 SE, not significant); 1.7× encoding time; switching would invalidate the frozen evaluation. Noted as future work.                                                                        |
+| Retrieval depth | k = 3 / 5 / 10 / 20                      | **10**               | R@k 0.769 / 0.843 / 0.889 / 0.944; diminishing gain per extra chunk (0.037 → 0.006).                                                                                                                                                                        |
+| Context length  | 1 / 3 / 5 / 8 / 10 chunks                | **8**                | Cite hit 0.481 → 0.796 → 0.833; time 0.77 → 1.33 → 1.48 s. k=3 loses 7 cite hits (~2.4 SE); k=10 gains 2 (<1 SE) for +11% time. k=8 was fixed before this test, so not tuned on the test set. Abstention 5/6 → 4/6 as context grows (n=6, indicative only). |
+| Index           | Flat (exact) vs HNSW (M=32, efSearch=64) | **Flat**             | 1,025 vectors: both <0.1 ms/query, identical results. 100k synthetic: HNSW 20× faster (0.10 vs 2.08 ms) but recall@10 0.863. Flat scales linearly (~20 ms at 1M vectors), so HNSW only pays off at around 1M vectors.                                       |
+
+**Bottleneck:** verification (NLI on every sentence) is 77–90% of query time; retrieval is ~8 ms.
+Optimising the index is irrelevant at this scale; context length is the setting that matters.
+**Reproducibility:** on macOS, import torch before faiss and run with OMP_NUM_THREADS=1
+(otherwise the two OpenMP runtimes can segfault).
