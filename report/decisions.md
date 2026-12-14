@@ -355,3 +355,25 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   (missing information). BMW's suppliers: only Visteon (relation coverage limit, D11).
 - **Limitation:** a single search also mentions the answer entities (3/3) but gives no link/exposure
   pairing; the benefit of decomposition is measured in the "no decomposition" ablation.
+
+## D20. Evidence builder with five sections and conflict reasons (Req E)
+
+- **What (`reasoning/evidence.py`):** extractive; retrieved chunks -> sentences.
+  Supported = most similar sentences to the question (MiniLM cosine >= 0.35, max 5), ranked first by how
+  many asked-about companies they cover (text + document company), then similarity; each cited.
+  Conflicting = NLI on similar sentence pairs from different documents (cosine >= 0.6); each
+  "contradiction" gets a reason: entity (different document companies or no shared company) ->
+  period (different reporting periods; years in text if a period is unknown) -> scope (percent vs money)
+  -> otherwise genuine. Inferred = multi-hop conclusions with link + exposure citations (D19).
+  Missing = asked-about companies/years without support, multi-hop partners without evidence.
+  Uncertainty = weak best match (< 0.5), single document, genuine conflict.
+- **Evaluation on the 55 NLI pairs (`report/evidence/evidence_builder.txt`):** genuine-contradiction
+  detection, NLI only: 13 flagged, precision 0.538, recall 0.875, F1 0.667. NLI + reason check: 7 flagged,
+  precision 1.000, recall 0.875, F1 0.933. Optimistic: the rule was designed after seeing these errors (D18);
+  the 8 contradiction queries of the evaluation set are the independent test.
+- **Demo:** "What share of BorgWarner's sales came from Ford?" -> FY2021 (10%) vs FY2022 (13%) flagged by NLI
+  (0.97) and correctly shown as "different period"; BorgWarner vs Visteon Ford shares shown as "different entity".
+- **Bugs found and fixed:** sentence vectors were matched to candidates after sorting (wrong pair
+  similarities); missing-company check ignored the document's company ("the Company"); pattern C of the
+  decomposer searched a fixed topic instead of the question and kept too few chunks (now 4).
+- **Failure noted:** the intent model routes "What share of BorgWarner's sales came from Ford?" to multi_hop.
