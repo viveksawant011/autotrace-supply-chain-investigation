@@ -1,0 +1,36 @@
+
+query: Which suppliers serve BMW?
+   parsed: companies=['BMW'] years=[] relational=True
+    3  VC2022_para28_c0                         VISTEON CORP 10-K FY2022, paragraph 28
+    3  VC2021_para8_c0                          VISTEON CORP 10-K FY2021, paragraph 8
+    3  VC2022_para10_c0                         VISTEON CORP 10-K FY2022, paragraph 10
+    1  BMW2022_p61_c4                           BMW Group Report 2022, p. 61
+    1  BMW2025_p123_c2                          BMW Group Report 2025, p. 123
+   facts about BMW: ['Visteon -supply-> BMW', 'BMW -recall-> Toyota', 'CATL -establish-> BMW']
+
+query: What happened to Renesas in 2021?
+   parsed: companies=['Renesas'] years=[2021] relational=False
+    2  WIKI_2020_2023_global_chip_shortage_para15_c0 Wikipedia: 2020–2023 global chip shortage, paragraph 15
+    1  WIKI_renesas_electronics_para16_c0       Wikipedia: Renesas Electronics, paragraph 16
+    1  WIKI_renesas_electronics_para8_c0        Wikipedia: Renesas Electronics, paragraph 8
+    1  WIKI_renesas_electronics_para41_c0       Wikipedia: Renesas Electronics, paragraph 41
+    1  WIKI_renesas_electronics_para32_c0       Wikipedia: Renesas Electronics, paragraph 32
+   facts about Renesas: ['Renesas -rank-> Infineon', 'Renesas -rank-> NXP']
+
+query: Who are Visteon's customers?
+   parsed: companies=['Visteon'] years=[] relational=True
+    3  VC2021_para8_c0                          VISTEON CORP 10-K FY2021, paragraph 8
+    3  VC2022_para28_c0                         VISTEON CORP 10-K FY2022, paragraph 28
+    3  VC2022_para10_c0                         VISTEON CORP 10-K FY2022, paragraph 10
+    3  VC2021_para75_c0                         VISTEON CORP 10-K FY2021, paragraph 75
+    3  VC2022_para76_c0                         VISTEON CORP 10-K FY2022, paragraph 76
+   facts about Visteon: ['Visteon -supply-> Ford', 'Visteon -supply-> BMW', 'Visteon -supply-> General Motors', 'Visteon -supply-> Mercedes-Benz', 'Visteon -supply-> Stellantis', 'Visteon -supply-> Volkswagen', 'Visteon -supply-> Toyota']
+
+query: BMW semiconductor shortage 2022
+   parsed: companies=['BMW'] years=[2022] relational=False
+    2  BMW2022_p61_c4                           BMW Group Report 2022, p. 61
+    2  BMW2022_p110_c3                          BMW Group Report 2022, p. 110
+    2  BMW2022_p61_c3                           BMW Group Report 2022, p. 61
+    2  BMW2022_p51_c1                           BMW Group Report 2022, p. 51
+    2  BMW2022_p58_c8                           BMW Group Report 2022, p. 58
+   facts about BMW: ['Visteon -supply-> BMW', 'BMW -recall-> Toyota', 'CATL -establish-> BMW']
