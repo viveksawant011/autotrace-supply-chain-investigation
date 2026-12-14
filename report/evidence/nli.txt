@@ -1,0 +1,41 @@
+pairs: 55  {'neutral': 37, 'entailment': 10, 'contradiction': 8}   model: 23 ms/pair
+
+method      accuracy  macro-F1  contradiction F1
+lexical        0.582     0.560             0.444
+deberta        0.818     0.795             0.667
+
+deberta per label:
+               precision    recall  f1-score   support
+
+contradiction      0.538     0.875     0.667         8
+   entailment      0.769     1.000     0.870        10
+      neutral      0.966     0.757     0.848        37
+
+     accuracy                          0.818        55
+    macro avg      0.758     0.877     0.795        55
+ weighted avg      0.868     0.818     0.826        55
+
+confusion matrix (rows = true, columns = predicted): ['contradiction', 'entailment', 'neutral']
+[[ 7  0  1]
+ [ 0 10  0]
+ [ 6  3 28]]
+
+what the model predicts per REASON tag (Req E: period/entity/scope should NOT be contradiction):
+   entity       {'neutral': 10}
+   genuine      {'contradiction': 7, 'neutral': 1}
+   period       {'neutral': 7, 'contradiction': 5, 'entailment': 3}
+   same         {'entailment': 7}
+   scope        {'neutral': 11, 'contradiction': 1}
+   terminology  {'entailment': 3}
+
+model errors:
+   P08 true neutral       pred contradiction (0.98)  [period]  In addition, Mercedes-Benz, Volkswagen and Stellantis accounted for 11
+   P10 true neutral       pred contradiction (0.88)  [period]  Ford is one of the Company’s largest ultimate customers and accounted 
+   P12 true neutral       pred entailment    (0.99)  [period]  For instance, the COVID-19 pandemic and the worldwide semiconductor sh
+   P13 true neutral       pred contradiction (0.97)  [period]  Consolidated net sales to Ford (including its subsidiaries) were appro
+   P15 true neutral       pred contradiction (0.99)  [scope]  For further detail on warranty obligations see Note 18, "Commitments a
+   P16 true neutral       pred entailment    (0.99)  [period]  The global spread of COVID-19, which originated in late 2019 and was l
+   P18 true neutral       pred contradiction (1.00)  [period]  Unfavorable cost performance, design changes and other increased cost 
+   P21 true neutral       pred entailment    (0.99)  [period]  Due to the evolving global economic conditions since 2020, initially a
+   P25 true neutral       pred contradiction (0.98)  [period]  Consolidated net sales to Volkswagen (including its subsidiaries) were
+   P57 true contradiction pred neutral       (0.95)  [genuine]  Favorable cost performance and lower material prices reduced cost of s

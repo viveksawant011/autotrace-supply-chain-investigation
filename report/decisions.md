@@ -319,3 +319,24 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   and contradiction (0.88), where the rules answer semantic / temporal.
 - Gaps shown: the multi-hop query retrieves only Aptiv paragraphs (needs decomposition, Req D);
   the contradiction query retrieves only BMW pages, no Wikipedia (needs per-source evidence, Req E).
+
+## D18. NLI / contradiction detection (Req C)
+
+- **What (`reasoning/nli.py`):** pretrained cross-encoder `nli-deberta-v3-small` (premise and
+  hypothesis read together), no fine-tuning; vs lexical baseline (word overlap + new number /
+  negation mismatch; rules fixed before seeing results). Test set: 55 hand-labelled pairs
+  (`data/nli/pairs.csv`: 37 neutral, 10 entailment, 8 contradiction).
+- **Results (`report/evidence/nli.txt`):**
+
+  | Method  | Accuracy | Macro-F1 | Contradiction F1 |
+  | ------- | -------- | -------- | ---------------- |
+  | Lexical | 0.582    | 0.560    | 0.444            |
+  | DeBERTa | 0.818    | 0.795    | 0.667            |
+
+  22 ms per pair. Entailment recall 10/10; contradiction recall 7/8; entity pairs 10/10 neutral.
+
+- **Finding:** 5 of 15 "period" pairs (same company, FY2021 vs FY2022 figures) predicted contradiction
+  with probability 0.88-1.00 -> contradiction precision 0.538. Confident errors: a threshold cannot
+  remove them. Consequence for Req E: check reporting period before calling a conflict genuine.
+- **Limitations:** only 8 contradictions, all constructed; 3 period pairs predicted entailment
+  (time span ignored); one sign-flip contradiction missed (P57).
