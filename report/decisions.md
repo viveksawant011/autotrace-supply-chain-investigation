@@ -246,3 +246,16 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Observed (`report/evidence/bm25.txt`):** exact IDs ("20V601000") and rare names ("Renesas fire")
   rank first. Weaknesses: near-duplicate chunks fill top ranks; vocabulary mismatch
   ("airbag" vs "air bag") -> motivates dense retrieval.
+- **Vocabulary mismatch, measured:** 13 chunks mention airbags, 4 as "airbag" and 9 as "air bag(s)";
+  a BM25 query "airbag" cannot reach 9 of 13 (69 %).
+
+## D13. Dense retrieval (Req B)
+
+- **What (`retrieval/dense.py`):** all-MiniLM-L6-v2 sentence embeddings (384 dims), L2-normalised,
+  FAISS IndexFlatIP (exact search; inner product = cosine). Saved in `models/`; only chunks missing
+  from the saved index are encoded (incremental). Encode 1,025 chunks: 6.0 s; reload: 1.2 s.
+- **BM25 vs dense (`report/evidence/dense_vs_bm25.txt`):**
+  - "airbag recall": top-10 chunks mentioning airbags: BM25 4/10, dense 9/10 (vocabulary mismatch solved).
+  - "20V601000": BM25 finds the exact recall at rank 1; dense does not (an ID has no meaning).
+  - "Renesas fire microcontroller": BM25 ranks the fire paragraph 1st, dense 3rd.
+- **Conclusion:** complementary strengths -> the router combines retrievers (D14).

@@ -1,0 +1,35 @@
+dense index: 1025 vectors (0 newly encoded)
+build/load time: 1.1 s
+
+query: airbag recall
+   BM25   11.97  BMW2025_p321_c3                      recall various vehicle models in conjunction with airbags su
+   BM25    7.92  NHTSA_19V218000_c0                   Recall 19V218000: VOLKSWAGEN PASSAT (2020). Component: AIR B
+   BM25    7.46  BMW2022_p205_c3                      at an ­early stage. Further civil lawsuits based on the alle
+   dense   0.73  BMW2025_p321_c3                      recall various vehicle models in conjunction with airbags su
+   dense   0.65  NHTSA_20V533000_c0                   Recall 20V533000: VOLKSWAGEN PASSAT (2020). Component: AIR B
+   dense   0.65  NHTSA_19V218000_c0                   Recall 19V218000: VOLKSWAGEN PASSAT (2020). Component: AIR B
+
+query: chip crisis hits carmakers
+   BM25   10.05  WIKI_tsmc_para15_c1                  by the next quarter citing geopolitical tensions as a factor
+   BM25    8.68  WIKI_2021_2023_global_supply_chain_crisis_para2_c0 The related global chip shortage has contributed to the supp
+   BM25    8.01  WIKI_2020_2023_global_chip_shortage_para6_c0 The global chip crisis was due to a combination of different
+   dense   0.56  WIKI_2020_2023_global_chip_shortage_para5_c0 At the end of Quarter 1 of 2021, used car prices in some cou
+   dense   0.55  LEA2022_para139_c1                   resulting supply chain disruptions, and may impact our abili
+   dense   0.55  WIKI_2020_2023_global_chip_shortage_para20_c0 At the start of the pandemic, car manufacturers incorrectly 
+
+query: 20V601000
+   BM25    5.67  NHTSA_20V601000_c0                   Recall 20V601000: BMW 530E (2020). Component: ELECTRICAL SYS
+   dense   0.39  NHTSA_20V504000_c0                   Recall 20V504000: VOLKSWAGEN ATLAS CROSS SPORT (2020). Compo
+   dense   0.35  NHTSA_22V086000_c0                   Recall 22V086000: VOLKSWAGEN ATLAS CROSS SPORT (2020). Compo
+   dense   0.34  NHTSA_22V861000_c0                   Recall 22V861000: AUDI A6 ALLROAD (2020). Component: ELECTRI
+
+query: Renesas fire microcontroller
+   BM25   18.70  WIKI_2020_2023_global_chip_shortage_para15_c0 An Asahi Kasei semiconductor plant which specializes in ADC 
+   BM25   13.11  WIKI_renesas_electronics_para1_c0    Renesas Electronics Corporation (Japanese: ルネサス エレクトロニクス株式会社
+   BM25    8.79  WIKI_renesas_electronics_para16_c0   Renesas had entered into a ten-year silicon carbide (SiC) wa
+   dense   0.62  WIKI_renesas_electronics_para1_c0    Renesas Electronics Corporation (Japanese: ルネサス エレクトロニクス株式会社
+   dense   0.60  WIKI_renesas_electronics_para32_c0   In addition to embedded processors, Renesas supplies analog 
+   dense   0.53  WIKI_2020_2023_global_chip_shortage_para15_c0 An Asahi Kasei semiconductor plant which specializes in ADC 
+
+BM25 : 4/10 of the top 10 for 'airbag recall' mention airbags
+dense: 9/10 of the top 10 for 'airbag recall' mention airbags
