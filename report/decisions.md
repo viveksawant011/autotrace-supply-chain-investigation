@@ -420,3 +420,26 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Observations:** the verifier rejected no fact in the demo: facts are verbatim sentences of their cited
   chunks, so in this extractive design the verifier mainly drives coverage and abstention. Near-duplicate
   FY2021/FY2022 facts are shown twice; all facts of one question can come from a single company.
+
+## D23. Official evaluation on the frozen 60-question set (Req 5)
+
+- **Retrieval (54 answerable):** hybrid R@10 0.870 / MRR 0.705 / nDCG 0.720 (best); BM25 0.852 / 0.682 / 0.695;
+  dense 0.833 / 0.571 / 0.612; entity 0.361; router 0.833 / 0.630 / 0.669; full system 0.657 / 0.476 / 0.527
+  (passes only 8 chunks; decomposer path replaces ranked results). Bias: gold chunks were found with a
+  BM25 + dense search tool.
+- **Answers (`report/evidence/eval_results.txt`):** full: answered 0.870, unanswerable abstained 3/6,
+  ref recall 0.540, cite hit 0.685, false genuine conflict 2/8, 0.97 s/question.
+  Ablations: no router ~ unchanged (cite 0.685); no decomposition better (answered 1.000, ref recall 0.732,
+  cite 0.833); no verifier: abstention 1/6, 0.19 s/question (verifier = 72 % of runtime).
+- **Failure analysis (`report/evidence/eval_per_question.csv`):**
+  - All 7 false abstentions and 10 of 17 citation misses are on the decomposition path; 8 of these 10
+    questions are not multi-hop but were routed there by the intent model (template shortcut, cf. D16).
+    The decomposer has no fallback when its plan finds nothing.
+  - True multi-hop questions with other shapes (e.g. "customer of X that partnered with Y") are not covered
+    by the rule patterns; hop 2 searches a fixed topic instead of the question.
+  - Recall-ID questions: the right recall, but facts drawn from another chunk of it (Q01, Q02).
+  - Abstention: coverage checks only companies and years; companies outside the gazetteer (Honda) and the
+    asked attribute (aerospace, fuel pumps) are invisible -> 3/6 unanswerable questions answered.
+  - Conflict tagger: no "different object" reason; two different recalls of one company/year -> "genuine".
+- **Statistics:** 54 questions -> roughly +/-12 points 95 % interval; abstention rests on 6 questions.
+- **Metric caveat:** token F1 (0.30) is depressed by long source sentences vs short references.
