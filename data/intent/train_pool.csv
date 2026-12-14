@@ -1,0 +1,252 @@
+query,intent,template,origin
+Show recall 19V445000,exact,exact_t0,template
+Show recall 20V505000,exact,exact_t0,template
+Show recall 21V026000,exact,exact_t0,template
+Show recall 21V295000,exact,exact_t0,template
+What is NHTSA campaign 20V601000 about?,exact,exact_t1,template
+What is NHTSA campaign 21V295000 about?,exact,exact_t1,template
+What is NHTSA campaign 21V298000 about?,exact,exact_t1,template
+What is NHTSA campaign 21V354000 about?,exact,exact_t1,template
+Find 19V684000,exact,exact_t2,template
+Find 19V878000,exact,exact_t2,template
+Find 21V159000,exact,exact_t2,template
+Find 22V034000,exact,exact_t2,template
+Details of recall number 19V218000,exact,exact_t3,template
+Details of recall number 20V490000,exact,exact_t3,template
+Details of recall number 21V231000,exact,exact_t3,template
+Details of recall number 21V990000,exact,exact_t3,template
+"Find documents containing ""battery cells""",exact,exact_t4,template
+"Find documents containing ""production losses""",exact,exact_t4,template
+"Find documents containing ""semiconductor supply""",exact,exact_t4,template
+"Find documents containing ""the chip shortage""",exact,exact_t4,template
+20V490000 remedy,exact,exact_t5,template
+20V504000 remedy,exact,exact_t5,template
+20V505000 remedy,exact,exact_t5,template
+20V601000 remedy,exact,exact_t5,template
+Which vehicles are covered by 19V445000?,exact,exact_t6,template
+Which vehicles are covered by 20V490000?,exact,exact_t6,template
+Which vehicles are covered by 20V504000?,exact,exact_t6,template
+Which vehicles are covered by 20V533000?,exact,exact_t6,template
+"Search for the exact phrase ""airbags recall""",exact,exact_t7,template
+"Search for the exact phrase ""brakes recall""",exact,exact_t7,template
+"Search for the exact phrase ""fuel pumps recall""",exact,exact_t7,template
+"Search for the exact phrase ""seat belts recall""",exact,exact_t7,template
+Why did carmakers struggle with battery cells?,semantic,semantic_t0,template
+Why did carmakers struggle with production losses?,semantic,semantic_t0,template
+Why did carmakers struggle with semiconductor supply?,semantic,semantic_t0,template
+Why did carmakers struggle with supply bottlenecks?,semantic,semantic_t0,template
+How did battery cells affect car production?,semantic,semantic_t1,template
+How did production losses affect car production?,semantic,semantic_t1,template
+How did semiconductor supply affect car production?,semantic,semantic_t1,template
+How did the chip shortage affect car production?,semantic,semantic_t1,template
+Explain the causes of battery cells,semantic,semantic_t2,template
+Explain the causes of production losses,semantic,semantic_t2,template
+Explain the causes of semiconductor supply,semantic,semantic_t2,template
+Explain the causes of supply bottlenecks,semantic,semantic_t2,template
+What risks do automotive suppliers see in production losses?,semantic,semantic_t3,template
+What risks do automotive suppliers see in supply bottlenecks?,semantic,semantic_t3,template
+What risks do automotive suppliers see in the chip shortage?,semantic,semantic_t3,template
+What problems can occur with airbags?,semantic,semantic_t4,template
+What problems can occur with brakes?,semantic,semantic_t4,template
+What problems can occur with fuel pumps?,semantic,semantic_t4,template
+What problems can occur with seat belts?,semantic,semantic_t4,template
+How do recalls of airbags usually get fixed?,semantic,semantic_t5,template
+How do recalls of brakes usually get fixed?,semantic,semantic_t5,template
+How do recalls of fuel pumps usually get fixed?,semantic,semantic_t5,template
+How do recalls of seat belts usually get fixed?,semantic,semantic_t5,template
+What are the consequences of defective airbags?,semantic,semantic_t6,template
+What are the consequences of defective fuel pumps?,semantic,semantic_t6,template
+What are the consequences of defective seat belts?,semantic,semantic_t6,template
+What are the consequences of defective the high-voltage battery?,semantic,semantic_t6,template
+Summarise the impact of battery cells on the industry,semantic,semantic_t7,template
+Summarise the impact of production losses on the industry,semantic,semantic_t7,template
+Summarise the impact of semiconductor supply on the industry,semantic,semantic_t7,template
+Summarise the impact of supply bottlenecks on the industry,semantic,semantic_t7,template
+What happened to Aptiv in 2021?,temporal,temporal_t0,template
+What happened to Aptiv in 2022?,temporal,temporal_t0,template
+What happened to BorgWarner in 2022?,temporal,temporal_t0,template
+What happened to BorgWarner in 2023?,temporal,temporal_t0,template
+What did Audi report about semiconductor supply in 2023?,temporal,temporal_t1,template
+What did Ford report about production losses in 2023?,temporal,temporal_t1,template
+What did Ford report about supply bottlenecks in 2020?,temporal,temporal_t1,template
+What did Ford report about the chip shortage in 2023?,temporal,temporal_t1,template
+Which recalls did Audi issue in 2022?,temporal,temporal_t2,template
+Which recalls did BMW issue in 2022?,temporal,temporal_t2,template
+Which recalls did Ford issue in 2022?,temporal,temporal_t2,template
+Which recalls did General Motors issue in 2021?,temporal,temporal_t2,template
+How did battery cells develop between 2020 and 2023?,temporal,temporal_t3,template
+How did battery cells develop between 2023 and 2023?,temporal,temporal_t3,template
+How did production losses develop between 2021 and 2023?,temporal,temporal_t3,template
+How did semiconductor supply develop between 2021 and 2023?,temporal,temporal_t3,template
+What was the situation with battery cells before 2023?,temporal,temporal_t4,template
+What was the situation with production losses before 2021?,temporal,temporal_t4,template
+What was the situation with production losses before 2023?,temporal,temporal_t4,template
+What was the situation with supply bottlenecks before 2022?,temporal,temporal_t4,template
+"In 2020, how did BorgWarner describe the chip shortage?",temporal,temporal_t5,template
+"In 2020, how did CATL describe battery cells?",temporal,temporal_t5,template
+"In 2021, how did CATL describe semiconductor supply?",temporal,temporal_t5,template
+"In 2021, how did Lear describe supply bottlenecks?",temporal,temporal_t5,template
+Which Audi recalls were filed after 2023?,temporal,temporal_t6,template
+Which Ford recalls were filed after 2022?,temporal,temporal_t6,template
+Which General Motors recalls were filed after 2020?,temporal,temporal_t6,template
+Which Porsche recalls were filed after 2020?,temporal,temporal_t6,template
+What changed for Audi during 2022?,temporal,temporal_t7,template
+What changed for BMW during 2021?,temporal,temporal_t7,template
+What changed for BMW during 2022?,temporal,temporal_t7,template
+What changed for Ford during 2023?,temporal,temporal_t7,template
+Which suppliers serve Audi?,relational,relational_t0,template
+Which suppliers serve BMW?,relational,relational_t0,template
+Which suppliers serve Ford?,relational,relational_t0,template
+Which suppliers serve Mercedes-Benz?,relational,relational_t0,template
+Who are BorgWarner's customers?,relational,relational_t1,template
+Who are Bosch's customers?,relational,relational_t1,template
+Who are CATL's customers?,relational,relational_t1,template
+Who are Continental's customers?,relational,relational_t1,template
+Does Aptiv supply BMW?,relational,relational_t2,template
+Does Aptiv supply Mercedes-Benz?,relational,relational_t2,template
+Does Bosch supply BMW?,relational,relational_t2,template
+Does CATL supply Stellantis?,relational,relational_t2,template
+Who supplies BMW with airbags?,relational,relational_t3,template
+Who supplies BMW with seat belts?,relational,relational_t3,template
+Who supplies Ford with the rearview camera?,relational,relational_t3,template
+Who supplies General Motors with fuel pumps?,relational,relational_t3,template
+Which carmakers buy from Aptiv?,relational,relational_t4,template
+Which carmakers buy from BorgWarner?,relational,relational_t4,template
+Which carmakers buy from Continental?,relational,relational_t4,template
+Which carmakers buy from NXP?,relational,relational_t4,template
+List the OEM customers of CATL,relational,relational_t5,template
+List the OEM customers of NXP,relational,relational_t5,template
+List the OEM customers of Renesas,relational,relational_t5,template
+List the OEM customers of TSMC,relational,relational_t5,template
+Who provides battery cells to Audi?,relational,relational_t6,template
+Who provides battery cells to BMW?,relational,relational_t6,template
+Who provides battery cells to Ford?,relational,relational_t6,template
+Who provides battery cells to General Motors?,relational,relational_t6,template
+What is the relationship between Aptiv and Mercedes-Benz?,relational,relational_t7,template
+What is the relationship between Aptiv and Stellantis?,relational,relational_t7,template
+What is the relationship between BorgWarner and General Motors?,relational,relational_t7,template
+What is the relationship between Bosch and Ford?,relational,relational_t7,template
+Which OEMs could be affected by problems at Bosch?,multi_hop,multi_hop_t0,template
+Which OEMs could be affected by problems at Continental?,multi_hop,multi_hop_t0,template
+Which OEMs could be affected by problems at Lear?,multi_hop,multi_hop_t0,template
+Which OEMs could be affected by problems at NXP?,multi_hop,multi_hop_t0,template
+Which customers of BorgWarner also reported supply bottlenecks?,multi_hop,multi_hop_t1,template
+Which customers of CATL also reported semiconductor supply?,multi_hop,multi_hop_t1,template
+Which customers of CATL also reported supply bottlenecks?,multi_hop,multi_hop_t1,template
+Which customers of Continental also reported supply bottlenecks?,multi_hop,multi_hop_t1,template
+Did a supplier of Ford mention battery cells in its annual filing?,multi_hop,multi_hop_t2,template
+Did a supplier of Ford mention semiconductor supply in its annual filing?,multi_hop,multi_hop_t2,template
+Did a supplier of General Motors mention semiconductor supply in its annual filing?,multi_hop,multi_hop_t2,template
+Did a supplier of General Motors mention the chip shortage in its annual filing?,multi_hop,multi_hop_t2,template
+Which carmakers depend on suppliers that were hit by battery cells?,multi_hop,multi_hop_t3,template
+Which carmakers depend on suppliers that were hit by production losses?,multi_hop,multi_hop_t3,template
+Which carmakers depend on suppliers that were hit by semiconductor supply?,multi_hop,multi_hop_t3,template
+Which carmakers depend on suppliers that were hit by supply bottlenecks?,multi_hop,multi_hop_t3,template
+"If Aptiv has a disruption, which Audi recalls or reports mention it?",multi_hop,multi_hop_t4,template
+"If Aptiv has a disruption, which Stellantis recalls or reports mention it?",multi_hop,multi_hop_t4,template
+"If BorgWarner has a disruption, which General Motors recalls or reports mention it?",multi_hop,multi_hop_t4,template
+"If Bosch has a disruption, which Mercedes-Benz recalls or reports mention it?",multi_hop,multi_hop_t4,template
+Which suppliers of Audi were affected by supply bottlenecks in 2020?,multi_hop,multi_hop_t5,template
+Which suppliers of Audi were affected by supply bottlenecks in 2022?,multi_hop,multi_hop_t5,template
+Which suppliers of Ford were affected by battery cells in 2022?,multi_hop,multi_hop_t5,template
+Which suppliers of Ford were affected by battery cells in 2023?,multi_hop,multi_hop_t5,template
+Trace how battery cells at Aptiv reached carmakers like Porsche,multi_hop,multi_hop_t6,template
+Trace how battery cells at BorgWarner reached carmakers like Stellantis,multi_hop,multi_hop_t6,template
+Trace how production losses at Aptiv reached carmakers like Audi,multi_hop,multi_hop_t6,template
+Trace how production losses at Aptiv reached carmakers like Mercedes-Benz,multi_hop,multi_hop_t6,template
+Compare how Aptiv and its customer Mercedes-Benz described battery cells,multi_hop,multi_hop_t7,template
+Compare how BorgWarner and its customer Audi described production losses,multi_hop,multi_hop_t7,template
+Compare how BorgWarner and its customer Audi described semiconductor supply,multi_hop,multi_hop_t7,template
+Compare how Continental and its customer BMW described semiconductor supply,multi_hop,multi_hop_t7,template
+Do Audi and Wikipedia agree on semiconductor supply in 2021?,contradiction,contradiction_t0,template
+Do Audi and Wikipedia agree on supply bottlenecks in 2020?,contradiction,contradiction_t0,template
+Do Audi and Wikipedia agree on the chip shortage in 2020?,contradiction,contradiction_t0,template
+Do Ford and Wikipedia agree on the chip shortage in 2020?,contradiction,contradiction_t0,template
+Are there conflicting figures about battery cells?,contradiction,contradiction_t1,template
+Are there conflicting figures about production losses?,contradiction,contradiction_t1,template
+Are there conflicting figures about semiconductor supply?,contradiction,contradiction_t1,template
+Are there conflicting figures about supply bottlenecks?,contradiction,contradiction_t1,template
+Does Aptiv report the same numbers as other sources for 2022?,contradiction,contradiction_t2,template
+Does Aptiv report the same numbers as other sources for 2023?,contradiction,contradiction_t2,template
+Does Bosch report the same numbers as other sources for 2023?,contradiction,contradiction_t2,template
+Does CATL report the same numbers as other sources for 2022?,contradiction,contradiction_t2,template
+Is there a contradiction between Audi's report and NHTSA about airbags?,contradiction,contradiction_t3,template
+Is there a contradiction between Audi's report and NHTSA about brakes?,contradiction,contradiction_t3,template
+Is there a contradiction between Audi's report and NHTSA about the rearview camera?,contradiction,contradiction_t3,template
+Is there a contradiction between BMW's report and NHTSA about fuel pumps?,contradiction,contradiction_t3,template
+Do the sources disagree about when production losses ended?,contradiction,contradiction_t4,template
+Do the sources disagree about when semiconductor supply ended?,contradiction,contradiction_t4,template
+Do the sources disagree about when supply bottlenecks ended?,contradiction,contradiction_t4,template
+Do the sources disagree about when the chip shortage ended?,contradiction,contradiction_t4,template
+Which statements about battery cells conflict?,contradiction,contradiction_t5,template
+Which statements about production losses conflict?,contradiction,contradiction_t5,template
+Which statements about semiconductor supply conflict?,contradiction,contradiction_t5,template
+Which statements about supply bottlenecks conflict?,contradiction,contradiction_t5,template
+Is Aptiv's 2020 statement consistent with its later filing?,contradiction,contradiction_t6,template
+Is Bosch's 2023 statement consistent with its later filing?,contradiction,contradiction_t6,template
+Is CATL's 2022 statement consistent with its later filing?,contradiction,contradiction_t6,template
+Is Continental's 2021 statement consistent with its later filing?,contradiction,contradiction_t6,template
+Do different documents give different numbers for Audi in 2022?,contradiction,contradiction_t7,template
+Do different documents give different numbers for General Motors in 2020?,contradiction,contradiction_t7,template
+Do different documents give different numbers for General Motors in 2021?,contradiction,contradiction_t7,template
+Do different documents give different numbers for General Motors in 2023?,contradiction,contradiction_t7,template
+"Pull up the BMW 530e battery recall, campaign 20V601000",exact,hand_0,hand
+Look up NHTSA recall 22V267000,exact,hand_1,hand
+"Find documents mentioning the exact term ""Catena-X""",exact,hand_2,hand
+Show me the remedy details for campaign 21V586000,exact,hand_3,hand
+Search for NHTSA campaign 23V116000,exact,hand_4,hand
+"Find chunks containing the phrase ""MK C2 integrated brake system""",exact,hand_5,hand
+What models are listed under recall 20V706000?,exact,hand_6,hand
+"Locate the exact mention of ""RiskHub"" in the reports",exact,hand_7,hand
+Pull up the NHTSA notice for 24V104000,exact,hand_8,hand
+"Search for the exact string ""high-voltage battery""",exact,hand_9,hand
+Why did automotive supply chains struggle to recover from the chip crisis?,semantic,hand_10,hand
+How do semiconductor shortages cause vehicle assembly delays?,semantic,hand_11,hand
+What safety hazards are typically caused by defective high-voltage batteries?,semantic,hand_12,hand
+Explain how automakers tried to make their supplier networks more resilient,semantic,hand_13,hand
+What are the main financial impacts of raw material bottlenecks on suppliers?,semantic,hand_14,hand
+How do over-the-air software updates help resolve vehicle recalls?,semantic,hand_15,hand
+Why are modern electric vehicles so dependent on microcontrollers?,semantic,hand_16,hand
+What risks do Tier-1 suppliers face when single-sourcing electronic parts?,semantic,hand_17,hand
+How did lockdowns in China affect automotive manufacturing capacity?,semantic,hand_18,hand
+Explain the role of battery cell supply agreements in EV production,semantic,hand_19,hand
+How did Continental talk about chip shortages in its 2022 report?,temporal,hand_20,hand
+What supply chain disruptions did BMW report for fiscal year 2022?,temporal,hand_21,hand
+Which recalls did Mercedes-Benz file in 2021?,temporal,hand_22,hand
+How did Aptiv describe semiconductor availability in its 2021 10-K?,temporal,hand_23,hand
+What happened at the Renesas chip plant in March 2021?,temporal,hand_24,hand
+Compare BMW's supply chain outlook in 2022 versus 2025,temporal,hand_25,hand
+Which Porsche recalls were reported between 2020 and 2022?,temporal,hand_26,hand
+How did Lear's 2022 annual filing describe production disruptions?,temporal,hand_27,hand
+What battery capacity targets did BMW set for 2025?,temporal,hand_28,hand
+Did semiconductor bottlenecks ease for BorgWarner in 2022?,temporal,hand_29,hand
+Is Visteon one of Ford's suppliers?,relational,hand_30,hand
+Which automakers does Aptiv list as major customers?,relational,hand_31,hand
+Does Bosch supply components to Volkswagen?,relational,hand_32,hand
+Who supplies battery cells to BMW?,relational,hand_33,hand
+Which OEMs buy cockpit electronics from Visteon?,relational,hand_34,hand
+Is Continental a supplier to BMW for brake systems?,relational,hand_35,hand
+Which carmakers are customers of BorgWarner?,relational,hand_36,hand
+Does Lear supply seating or electrical systems to General Motors?,relational,hand_37,hand
+Which semiconductor makers supply microcontrollers to the auto industry?,relational,hand_38,hand
+What is the business relationship between Solid Power and BMW?,relational,hand_39,hand
+Could a fire at a chip plant end up delaying Volkswagen cars?,multi_hop,hand_40,hand
+Which OEMs in our dataset could be hit if Visteon faces a chip shortage?,multi_hop,hand_41,hand
+Did any supplier named in BMW's reports also file a 10-K mentioning chip risks?,multi_hop,hand_42,hand
+Trace how a microcontroller shortage at Renesas affects German carmakers,multi_hop,hand_43,hand
+Which carmakers rely on suppliers that reported over $200M in shortage costs?,multi_hop,hand_44,hand
+"If Aptiv experiences a wiring harness bottleneck, which OEMs are exposed?",multi_hop,hand_45,hand
+Connect the component in BMW's brake lawsuit to its Tier-1 supplier,multi_hop,hand_46,hand
+Which suppliers of Mercedes-Benz mentioned supply chain disruptions in their filings?,multi_hop,hand_47,hand
+How could a Taiwan drought at TSMC cascade down to Audi vehicle production?,multi_hop,hand_48,hand
+Identify suppliers serving Stellantis that also faced semiconductor bottlenecks,multi_hop,hand_49,hand
+Do Aptiv's 2021 and 2022 filings give different sales figures?,contradiction,hand_50,hand
+Do BMW and Wikipedia agree on how much vehicle production dropped in 2021?,contradiction,hand_51,hand
+Are there conflicting numbers across sources for the cost of the chip shortage?,contradiction,hand_52,hand
+Does Continental's 2025 report conflict with BMW's report on the brake system dispute?,contradiction,hand_53,hand
+Do NHTSA records and company reports disagree on the scope of battery recalls?,contradiction,hand_54,hand
+Is NXP's 2021 outlook on chip recovery consistent with its 2022 10-K?,contradiction,hand_55,hand
+Do different sources give conflicting dates for when the chip shortage peaked?,contradiction,hand_56,hand
+Does Wikipedia report different market share figures for Renesas than company filings?,contradiction,hand_57,hand
+Are there discrepancies between BMW's 2022 and 2025 reports on EV delivery targets?,contradiction,hand_58,hand
+Do BorgWarner's 2021 and 2022 filings contradict each other on production recovery?,contradiction,hand_59,hand

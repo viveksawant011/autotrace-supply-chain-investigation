@@ -1,0 +1,61 @@
+query,intent
+"Pull up the BMW 530e battery recall, campaign 20V601000",exact
+Look up NHTSA recall 22V267000,exact
+"Find documents mentioning the exact term ""Catena-X""",exact
+Show me the remedy details for campaign 21V586000,exact
+Search for NHTSA campaign 23V116000,exact
+"Find chunks containing the phrase ""MK C2 integrated brake system""",exact
+What models are listed under recall 20V706000?,exact
+"Locate the exact mention of ""RiskHub"" in the reports",exact
+Pull up the NHTSA notice for 24V104000,exact
+"Search for the exact string ""high-voltage battery""",exact
+Why did automotive supply chains struggle to recover from the chip crisis?,semantic
+How do semiconductor shortages cause vehicle assembly delays?,semantic
+What safety hazards are typically caused by defective high-voltage batteries?,semantic
+Explain how automakers tried to make their supplier networks more resilient,semantic
+What are the main financial impacts of raw material bottlenecks on suppliers?,semantic
+How do over-the-air software updates help resolve vehicle recalls?,semantic
+Why are modern electric vehicles so dependent on microcontrollers?,semantic
+What risks do Tier-1 suppliers face when single-sourcing electronic parts?,semantic
+How did lockdowns in China affect automotive manufacturing capacity?,semantic
+Explain the role of battery cell supply agreements in EV production,semantic
+How did Continental talk about chip shortages in its 2022 report?,temporal
+What supply chain disruptions did BMW report for fiscal year 2022?,temporal
+Which recalls did Mercedes-Benz file in 2021?,temporal
+How did Aptiv describe semiconductor availability in its 2021 10-K?,temporal
+What happened at the Renesas chip plant in March 2021?,temporal
+Compare BMW's supply chain outlook in 2022 versus 2025,temporal
+Which Porsche recalls were reported between 2020 and 2022?,temporal
+How did Lear's 2022 annual filing describe production disruptions?,temporal
+What battery capacity targets did BMW set for 2025?,temporal
+Did semiconductor bottlenecks ease for BorgWarner in 2022?,temporal
+Is Visteon one of Ford's suppliers?,relational
+Which automakers does Aptiv list as major customers?,relational
+Does Bosch supply components to Volkswagen?,relational
+Who supplies battery cells to BMW?,relational
+Which OEMs buy cockpit electronics from Visteon?,relational
+Is Continental a supplier to BMW for brake systems?,relational
+Which carmakers are customers of BorgWarner?,relational
+Does Lear supply seating or electrical systems to General Motors?,relational
+Which semiconductor makers supply microcontrollers to the auto industry?,relational
+What is the business relationship between Solid Power and BMW?,relational
+Could a fire at a chip plant end up delaying Volkswagen cars?,multi_hop
+Which OEMs in our dataset could be hit if Visteon faces a chip shortage?,multi_hop
+Did any supplier named in BMW's reports also file a 10-K mentioning chip risks?,multi_hop
+Trace how a microcontroller shortage at Renesas affects German carmakers,multi_hop
+Which carmakers rely on suppliers that reported over $200M in shortage costs?,multi_hop
+"If Aptiv experiences a wiring harness bottleneck, which OEMs are exposed?",multi_hop
+Connect the component in BMW's brake lawsuit to its Tier-1 supplier,multi_hop
+Which suppliers of Mercedes-Benz mentioned supply chain disruptions in their filings?,multi_hop
+How could a Taiwan drought at TSMC cascade down to Audi vehicle production?,multi_hop
+Identify suppliers serving Stellantis that also faced semiconductor bottlenecks,multi_hop
+Do Aptiv's 2021 and 2022 filings give different sales figures?,contradiction
+Do BMW and Wikipedia agree on how much vehicle production dropped in 2021?,contradiction
+Are there conflicting numbers across sources for the cost of the chip shortage?,contradiction
+Does Continental's 2025 report conflict with BMW's report on the brake system dispute?,contradiction
+Do NHTSA records and company reports disagree on the scope of battery recalls?,contradiction
+Is NXP's 2021 outlook on chip recovery consistent with its 2022 10-K?,contradiction
+Do different sources give conflicting dates for when the chip shortage peaked?,contradiction
+Does Wikipedia report different market share figures for Renesas than company filings?,contradiction
+Are there discrepancies between BMW's 2022 and 2025 reports on EV delivery targets?,contradiction
+Do BorgWarner's 2021 and 2022 filings contradict each other on production recovery?,contradiction
