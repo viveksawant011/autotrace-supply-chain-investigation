@@ -285,3 +285,26 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   RRF rewards agreement, even agreement at low ranks. Fix: relational weight for entity 1.0 -> 2.0.
 - **Limitation:** weights set by hand on demo queries; to be checked on a dev split, never on the
   test queries. The intent classifier (Req C) will replace the routing rules.
+
+## D16. Query-intent classifier, fine-tuned transformer (Req C)
+
+- **Task:** 6 intents (exact, semantic, temporal, relational, multi_hop, contradiction) for routing.
+- **Data (`training/make_intent_data.py`):** 251 queries = 191 from 48 templates (filled with our
+  companies, years, real recall IDs) + 60 hand-written. Split by template: 185 train / 66 test
+  (11 per intent); test wording never seen in training. No overlap with the 60 evaluation queries.
+- **Model (`training/intent_train.py`):** all-MiniLM-L6-v2 + linear classification head, all weights
+  fine-tuned; cross-entropy, AdamW, lr 5e-5, batch 16, 10 epochs, seed 42. Chosen because it is small
+  (22M parameters, trains on CPU), pretrained for sentence similarity, and already used for retrieval.
+- **Results (`report/evidence/intent.txt`):**
+
+  | Model               | Accuracy | Macro-F1 |
+  | ------------------- | -------- | -------- |
+  | Rules (router, D15) | 0.606    | 0.505    |
+  | TF-IDF + LogReg     | 0.864    | 0.862    |
+  | MiniLM fine-tuned   | 0.985    | 0.985    |
+
+  95 % Wilson CI for accuracy: TF-IDF 76-93 %, MiniLM 92-100 %. Fine-tuning 10 s; inference 0.6 ms/query.
+
+- **Error:** "Trace how a microcontroller shortage at Renesas affects German carmakers" -> semantic
+  (true multi_hop): templates always name an OEM; this query says "German carmakers".
+- **Limitation:** test queries are template-like; the 60-query evaluation measures real performance.

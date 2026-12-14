@@ -1,0 +1,45 @@
+train 185  test 66  (test = held-out templates + hand-written queries)
+epoch  1  training loss 1.773
+epoch  2  training loss 1.679
+epoch  3  training loss 1.482
+epoch  4  training loss 1.193
+epoch  5  training loss 0.882
+epoch  6  training loss 0.638
+epoch  7  training loss 0.447
+epoch  8  training loss 0.322
+epoch  9  training loss 0.237
+epoch 10  training loss 0.183
+
+fine-tuning time 10 s, inference 0.6 ms/query
+
+model     accuracy  macro-F1
+rules        0.606     0.505
+tfidf        0.864     0.862
+minilm       0.985     0.985
+
+fine-tuned model, per intent:
+               precision    recall  f1-score   support
+
+contradiction      1.000     1.000     1.000        11
+        exact      1.000     1.000     1.000        11
+    multi_hop      1.000     0.909     0.952        11
+   relational      1.000     1.000     1.000        11
+     semantic      0.917     1.000     0.957        11
+     temporal      1.000     1.000     1.000        11
+
+     accuracy                          0.985        66
+    macro avg      0.986     0.985     0.985        66
+ weighted avg      0.986     0.985     0.985        66
+
+confusion matrix (rows = true, columns = predicted): ['contradiction', 'exact', 'multi_hop', 'relational', 'semantic', 'temporal']
+[[11  0  0  0  0  0]
+ [ 0 11  0  0  0  0]
+ [ 0  0 10  0  1  0]
+ [ 0  0  0 11  0  0]
+ [ 0  0  0  0 11  0]
+ [ 0  0  0  0  0 11]]
+
+errors of the fine-tuned model:
+   true multi_hop     predicted semantic      Trace how a microcontroller shortage at Renesas affects German carmakers
+
+model saved -> models/intent
