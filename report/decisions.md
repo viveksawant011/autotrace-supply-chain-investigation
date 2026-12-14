@@ -230,3 +230,19 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Limitations:** active voice only ("supplied by X" is missed); verb direction kept as written
   ("GM sources chips from TSMC" = (GM, source, TSMC)); only gazetteer companies (e.g. Honda missed);
   some SVO verbs are uninformative ("announce", "rank").
+
+## D12. BM25 lexical retrieval, implemented from scratch (Req B)
+
+- **What (`retrieval/bm25.py`):** inverted index (term -> {chunk: tf}); BM25 with k1 = 1.5, b = 0.75;
+  IDF = ln(1 + (N - n + 0.5)/(n + 0.5)). `add()` indexes one chunk at a time; IDF and avgdl are
+  computed at query time, so new documents need no rebuild.
+- **Why "1 +":** the textbook IDF ln((N - n + 0.5)/(n + 0.5)) is negative for terms in more than half
+  of the chunks. Toy example (term in 3 of 4 chunks): textbook -0.847, ours 0.357.
+  Hand-checked toy score for "chip fire" on chunk B: 1.617 (code gives 1.617).
+- **Preprocessing (BM25 only):** lower case; words, numbers and IDs kept; short hand-made stop list
+  (sklearn's list contains content words such as "fire", "system", "amount", and the negations
+  "no"/"not"); Porter stemming ("shortages" -> "shortag").
+- **Index:** 1,025 chunks, 4,104 terms, 71.1 terms per chunk.
+- **Observed (`report/evidence/bm25.txt`):** exact IDs ("20V601000") and rare names ("Renesas fire")
+  rank first. Weaknesses: near-duplicate chunks fill top ranks; vocabulary mismatch
+  ("airbag" vs "air bag") -> motivates dense retrieval.

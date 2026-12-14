@@ -1,0 +1,22 @@
+IDF('chip'): textbook ln((N-n+.5)/(n+.5)) = -0.847   ours ln(1+...) = 0.357
+toy search 'chip fire': [('B', 1.617), ('C', 0.369), ('A', 0.287)]
+
+indexed chunks: 1025   vocabulary: 4,104 terms   avg length: 71.1 terms
+
+query: semiconductor shortage production
+     6.77  VC2021_para51_c0                         VISTEON CORP 10-K FY2021, paragraph 51
+     6.76  VC2022_para118_c0                        VISTEON CORP 10-K FY2022, paragraph 118
+     6.72  VC2021_para386_c0                        VISTEON CORP 10-K FY2021, paragraph 386
+
+query: Renesas fire microcontroller
+    18.70  WIKI_2020_2023_global_chip_shortage_para15_c0 Wikipedia: 2020–2023 global chip shortage, paragraph 15
+    13.11  WIKI_renesas_electronics_para1_c0        Wikipedia: Renesas Electronics, paragraph 1
+     8.79  WIKI_renesas_electronics_para16_c0       Wikipedia: Renesas Electronics, paragraph 16
+
+query: 20V601000
+     5.67  NHTSA_20V601000_c0                       NHTSA recall 20V601000
+
+query: airbag recall
+    11.97  BMW2025_p321_c3                          BMW Group Report 2025, p. 321
+     7.92  NHTSA_19V218000_c0                       NHTSA recall 19V218000
+     7.46  BMW2022_p205_c3                          BMW Group Report 2022, p. 205
