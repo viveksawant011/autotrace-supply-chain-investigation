@@ -406,3 +406,17 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Limitation:** 39/39 has a 95 % CI of 91-100 %; perturbations are easy (impossible years, verbatim
   supported claims); paraphrased claims are not tested. Abstention is evaluated on the unanswerable
   queries of the evaluation set.
+
+## D22. End-to-end pipeline
+
+- **What (`reasoning/pipeline.py`):** question -> intent (D16) -> multi-hop plan (D19) or routed retrieval
+  (D15/D17, top 8 chunks) -> evidence builder (D20) -> verifier on every supported fact, threshold 0.5 (D21)
+  -> coverage -> answer or abstain. One NLI model shared. Switches for ablations: strategy, decompose, verify.
+  Time per stage recorded.
+- **Demo (`report/evidence/pipeline.txt`):** semantic question answered with 5 verified facts; BorgWarner/Ford
+  shares with 2 period and 3 entity differences correctly not reported as contradictions; Aptiv multi-hop
+  answered (3 inferences, VW missing, coverage 0.80); "Tesla buying CATL cells in 2019" -> ABSTAIN
+  (coverage 0.33, Tesla and 2019 missing). 1-2.3 s per question on a laptop CPU.
+- **Observations:** the verifier rejected no fact in the demo: facts are verbatim sentences of their cited
+  chunks, so in this extractive design the verifier mainly drives coverage and abstention. Near-duplicate
+  FY2021/FY2022 facts are shown twice; all facts of one question can come from a single company.

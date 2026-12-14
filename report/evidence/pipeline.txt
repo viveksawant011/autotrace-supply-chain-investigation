@@ -1,0 +1,66 @@
+dense index: 1025 vectors (0 newly encoded)
+
+QUESTION: Why did the semiconductor shortage reduce car production?
+   intent semantic (0.86)   coverage 1.00   -> ANSWER   retrieval 0.62s  evidence 1.22s  verification 0.51s
+   VERIFIED FACTS
+     The Company, along with automotive companies around the world, has experienced a shortage in semiconductors as  [VISTEON CORP 10-K FY2022, paragraph 50]
+     Because semiconductor suppliers have been unable to rapidly reallocate production to serve the automotive indu  [VISTEON CORP 10-K FY2022, paragraph 386]
+     The Company's semiconductor suppliers, along with most automotive component supply companies that use semicond  [VISTEON CORP 10-K FY2022, paragraph 50]
+     The Company's semiconductor suppliers, along with most automotive component supply companies that use semicond  [VISTEON CORP 10-K FY2021, paragraph 47]
+     However, vehicle production volumes will continue to be negatively impacted due to on-going shortages of semic  [VISTEON CORP 10-K FY2021, paragraph 121]
+   CONFLICTS
+   INFERRED
+   MISSING
+   UNCERTAINTY
+
+QUESTION: What share of BorgWarner's sales came from Ford?
+   intent multi_hop (0.56)   coverage 1.00   -> ANSWER   retrieval 0.06s  evidence 0.26s  verification 0.45s
+   VERIFIED FACTS
+     Consolidated net sales to Ford (including its subsidiaries) were approximately 10%, 13% and 15% for the years   [BORGWARNER INC 10-K FY2021, paragraph 525]
+     Consolidated net sales to Ford (including its subsidiaries) were approximately 13%, 10% and 13% for the years   [BORGWARNER INC 10-K FY2022, paragraph 546]
+     Our worldwide sales in 2022 to Ford and Volkswagen constituted approximately 13% and 8% of our 2022 consolidat  [BORGWARNER INC 10-K FY2022, paragraph 136]
+     Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for each of the years 2  [VISTEON CORP 10-K FY2021, paragraph 75]
+     Ford is one of the Company’s largest ultimate customers and accounted for 22% of sales for each of the years 2  [VISTEON CORP 10-K FY2022, paragraph 76]
+   CONFLICTS
+     different period (not a contradiction): BORGWARNER INC 10-K FY2021, paragraph 525  vs  BORGWARNER INC 10-K FY2022, paragraph 546
+     different entity (not a contradiction): BORGWARNER INC 10-K FY2022, paragraph 546  vs  VISTEON CORP 10-K FY2021, paragraph 75
+     different entity (not a contradiction): BORGWARNER INC 10-K FY2022, paragraph 546  vs  VISTEON CORP 10-K FY2022, paragraph 76
+     different entity (not a contradiction): BORGWARNER INC 10-K FY2022, paragraph 136  vs  VISTEON CORP 10-K FY2022, paragraph 76
+     different period (not a contradiction): VISTEON CORP 10-K FY2021, paragraph 75  vs  VISTEON CORP 10-K FY2022, paragraph 76
+   INFERRED
+   MISSING
+   UNCERTAINTY
+
+QUESTION: Which carmakers could be hit if Aptiv runs short of chips?
+   intent multi_hop (0.81)   coverage 0.80   -> ANSWER   retrieval 0.08s  evidence 0.11s  verification 0.63s
+   VERIFIED FACTS
+     Customer concentrations—As reflected in the table below, net sales to General Motors (“GM”), Stellantis N.V. (  [Aptiv PLC 10-K FY2022, paragraph 452]
+     Customer concentrations—As reflected in the table below, net sales to Stellantis N.V. (“Stellantis”), Volkswag  [Aptiv PLC 10-K FY2021, paragraph 438]
+     Other major automakers that also formed partnership deals with semiconductor suppliers include Ford with Globa  [Wikipedia: 2020–2023 global chip shortage, paragraph 35]
+     Chip manufacturers had more commitments from the IT sector, which reduced capacity for car chips.  [Wikipedia: 2020–2023 global chip shortage, paragraph 20]
+     In February 2023, General Motors reached a deal with chipmaker GlobalFoundries to dedicate part of an upstate   [Wikipedia: 2020–2023 global chip shortage, paragraph 35]
+   CONFLICTS
+     different period (not a contradiction): Aptiv PLC 10-K FY2022, paragraph 452  vs  Aptiv PLC 10-K FY2021, paragraph 438
+   INFERRED
+     General Motors may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.
+     Stellantis may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.
+     Ford may be affected by semiconductor chip shortage production impact: it is linked to the supplier/customer chain and has exposure evidence.
+   MISSING
+     No exposure evidence found for Volkswagen
+   UNCERTAINTY
+     Best evidence is only a weak match (similarity 0.40).
+
+QUESTION: How many battery cells did Tesla buy from CATL in 2019?
+   intent temporal (0.66)   coverage 0.33   -> ABSTAIN   retrieval 0.02s  evidence 0.11s  verification 0.61s
+   VERIFIED FACTS
+     Ford announced a 2,500-worker battery plant in Marshall, Michigan using CATL technology.  [Wikipedia: CATL, paragraph 13]
+     Amid the rise of electric vehicles, CATL gradually became one of the world's leading battery providers due to   [Wikipedia: CATL, paragraph 4]
+     In 2012, CATL established cooperation with BMW Brilliance, its first main customer.  [Wikipedia: CATL, paragraph 4]
+     China's dominant position in the battery manufacturing supply chain, including the control over rare-earth mat  [Wikipedia: CATL, paragraph 4]
+     Purchasing battery cells As of 2025, the BMW Group plans to deploy a new generation of battery cells.  [BMW Group Report 2022, p. 111]
+   CONFLICTS
+   INFERRED
+   MISSING
+     No supporting sentence mentions Tesla
+     No supporting sentence about 2019
+   UNCERTAINTY
