@@ -1,0 +1,61 @@
+qid,category,query,reference_answer,gold_chunks,notes
+Q01,lexical,"Which vehicles are covered under NHTSA recall 21V096000?","Certain 2019-2021 BMW vehicles including the 530i, 540i, 740i, X3, and X4.",NHTSA_21V096000_c0,
+Q02,lexical,"When did BMW begin owner notifications for recall 21V096000?","BMW began the recall on April 16, 2021.",NHTSA_21V096000_c2,
+Q03,lexical,"Which Mercedes-Benz models are affected by recall 22V232000?","Certain 2018-2021 CLA-Class, GLE/GLS-Class, A-Class, C-Class, and E-Class vehicles.",NHTSA_22V232000_c0,
+Q04,lexical,"What happened at the Naka Factory in March 2021?","A fire at the Naka Factory temporarily disrupted production before resuming in stages from April.",WIKI_renesas_electronics_para11_c0,
+Q05,lexical,"How much did Renesas invest to restart the Kofu Factory as a 300 mm wafer fab?","Approximately ¥90 billion.",WIKI_renesas_electronics_para42_c0,
+Q06,lexical,"What did Renesas agree to with Wolfspeed in 2023?","A ten-year silicon carbide wafer supply agreement with a $2 billion deposit.",WIKI_renesas_electronics_para16_c0,
+Q07,semantic,"How did the 2021 blaze at a Japanese chip plant affect manufacturing output?","Production was halted temporarily and restarted gradually beginning in April.",WIKI_renesas_electronics_para11_c0,
+Q08,semantic,"Which natural disasters disrupted Renesas supply chains in 2011?","The Tohoku earthquake and tsunami in Japan and flooding in Thailand.",WIKI_renesas_electronics_para8_c0,
+Q09,semantic,"How are automakers addressing backup camera software defects in recent recalls?","Dealers inspect and update the rearview camera software free of charge.",NHTSA_21V096000_c2,
+Q10,semantic,"What component did the Asahi Kasei facility produce before its October 2020 fire?","ADC and DAC semiconductor components.",WIKI_2020_2023_global_chip_shortage_para15_c0,
+Q11,temporal,"What share of BorgWarner's consolidated net sales went to Ford in 2022?","Approximately 13% of consolidated net sales.",BWA2022_para546_c0,
+Q12,temporal,"What percentage of Lear's net sales came from General Motors in 2022?","20% of Lear's net sales.",LEA2022_para115_c0,
+Q13,temporal,"How much did Aptiv's total net sales grow during fiscal year 2022?","Net sales reached $17.5 billion, an increase of approximately 12% compared to 2021.",APTV2022_para258_c0,
+Q14,temporal,"When did Renesas discontinue developing its own SiC power semiconductors?","In 2025.",WIKI_renesas_electronics_para16_c0,
+Q15,relational,"Which four automakers were Aptiv's largest customers in 2022?","General Motors, Stellantis, Ford Motor Company, and Volkswagen Group.",APTV2022_para452_c0,
+Q16,relational,"What percentage of Visteon's sales came from Ford between 2020 and 2022?","Ford accounted for 22% of Visteon's sales in each of 2020, 2021, and 2022.",VC2022_para76_c0,
+Q17,relational,"Which major automakers accounted for 18% and 14% of Lear's net sales in 2021?","General Motors (18%) and Ford (14%).",LEA2021_para121_c0,
+Q18,contradiction,"Does BorgWarner's 10% vs 13% sales share to Ford represent a conflict?","Not a contradiction: different reporting periods (FY2021 vs FY2022).","BWA2021_para525_c0;BWA2022_para546_c0",period difference
+Q19,contradiction,"Do the 13% and 22% Ford sales figures conflict between BorgWarner and Visteon?","Not a contradiction: different entities (BorgWarner vs Visteon).","BWA2022_para546_c0;VC2022_para76_c0",entity difference
+Q20,contradiction,"Do Lear's 18% and 20% General Motors sales shares contradict each other?","Not a contradiction: different reporting periods (FY2021 vs FY2022).","LEA2021_para121_c0;LEA2022_para115_c0",period difference
+Q21,lexical,"Which ESRS disclosures are covered in the BMW Group's Purchasing and Supplier Network overview?","ESRS 2 SBM-1, ESRS 2 SBM-3, and ESRS S2-1.",BMW2025_p62_c0,
+Q22,lexical,"What metric does SASB TR-AU250a.1 measure in the BMW Group Report?","The percentage of vehicle models by region receiving an overall 5-star safety rating from NCAP programmes.",BMW2025_p228_c8,
+Q23,lexical,"What was the adjusted EBIT margin of Continental's ContiTech sector in 2022?","4.7% (compared to 7.5% in the prior year).",CONTI2022_p84_c4,
+Q24,lexical,"What happened to TSMC's share price in February 2024?","TSMC shares reached an intraday high of NT$709 and closed at NT$697 (+8%).",WIKI_tsmc_para15_c1,
+Q25,semantic,"By what percentage did TSMC raise prices on older processor nodes during the chip crunch?","About 20 percent.",WIKI_tsmc_para13_c0,
+Q26,semantic,"How much more expensive is semiconductor fabrication in the United States compared to Taiwan according to TSMC?","At least 50 percent higher than the cost of chips made in Taiwan.",WIKI_tsmc_para38_c1,
+Q27,semantic,"Why did TSMC warn in July 2023 that it needed to bring Taiwanese staff to its US plant?","Because local US technical talent was insufficient.",WIKI_tsmc_para38_c1,
+Q28,semantic,"What effect did China's 2022 COVID restrictions have on vehicle output?","Repeated lockdowns in China disrupted global supply chains and vehicle production.",BMW2022_p58_c2,
+Q29,semantic,"What IT security condition does BMW impose on its supply chain partners?","Suppliers must provide proof of appropriate IT security.",BMW2022_p133_c7,
+Q30,semantic,"What drove Continental's lower-than-expected earnings in 2022?","Fourth-quarter headwinds and pandemic-related business restrictions in China.",CONTI2022_p84_c4,
+Q31,temporal,"How much did TSMC plan to invest in its Arizona plants as announced in December 2022?","A total of $40 billion, tripling its previous investment.",WIKI_2020_2023_global_chip_shortage_para33_c0,
+Q32,temporal,"When was the first TSMC Arizona factory scheduled to begin chip production after the December 2022 update?","2025.",WIKI_2020_2023_global_chip_shortage_para33_c0,
+Q33,temporal,"When did semiconductor supply constraints begin to ease for BMW during 2022?","Towards the end of the third quarter of 2022.",BMW2022_p58_c2,
+Q34,temporal,"In which quarter of 2022 did Continental's Automotive sector return to a positive adjusted EBIT margin?","The third quarter of 2022.",CONTI2022_p84_c2,
+Q35,relational,"Which fabless chip designers rely on TSMC as customers?","AMD, Apple, ARM, Broadcom, Marvell, MediaTek, Qualcomm, and Nvidia, among others.",WIKI_tsmc_para4_c0,
+Q36,relational,"What share of Continental's consolidated sales came from the automotive industry in 2022?","61% of consolidated sales.",CONTI2022_p57_c3,
+Q37,relational,"Which chip supplier did General Motors partner with in February 2023 for dedicated US capacity?","GlobalFoundries.",WIKI_2020_2023_global_chip_shortage_para35_c0,
+Q38,relational,"Which foundry partnered with Ford to secure semiconductor supply during the chip shortage?","GlobalFoundries.",WIKI_2020_2023_global_chip_shortage_para35_c0,
+Q39,relational,"How many series sets did BMW AG supply to BMW Brilliance Automotive Ltd. in Shenyang in 2022?","33,201 fewer units than in the previous year.",BMW2022_p75_c4,
+Q40,multi_hop,"Which automaker supplied by BorgWarner also formed a direct chip partnership with GlobalFoundries?","Ford, which accounted for 13% of BorgWarner's 2022 sales and partnered with GlobalFoundries.","BWA2022_para546_c0;WIKI_2020_2023_global_chip_shortage_para35_c0",
+Q41,multi_hop,"Which major customer of Lear signed a February 2023 semiconductor capacity deal in New York?","General Motors, which accounted for 20% of Lear's 2022 sales and partnered with GlobalFoundries.","LEA2022_para115_c0;WIKI_2020_2023_global_chip_shortage_para35_c0",
+Q42,multi_hop,"How did the March 2021 fire at Renesas affect a company that supplies 30% of global automotive microcontrollers?","The Naka Factory fire temporarily disrupted Renesas production in March 2021 before resuming in stages in April.","WIKI_renesas_electronics_para11_c0;WIKI_2020_2023_global_chip_shortage_para15_c0",
+Q43,multi_hop,"How did China's 2022 lockdowns affect both BMW and Continental?","Both BMW and Continental reported that 2022 pandemic restrictions in China disrupted supply chains or lowered earnings.","BMW2022_p58_c2;CONTI2022_p84_c4",
+Q44,multi_hop,"What share of Visteon's sales depended on an automaker that partnered with GlobalFoundries for chips?","Ford accounted for 22% of Visteon's sales and formed a partnership deal with GlobalFoundries.","VC2022_para76_c0;WIKI_2020_2023_global_chip_shortage_para35_c0",
+Q45,multi_hop,"How did TSMC's mature-node price hikes relate to the 2020-2023 chip crisis affecting automotive electronics?","TSMC raised mature processor prices by about 20% during the chip shortage while automotive electronics faced capacity bottlenecks.","WIKI_tsmc_para13_c0;CONTI2022_p76_c2",
+Q46,multi_hop,"Which German automaker affected by 2022 China lockdowns also faced NHTSA recall 21V096000?","BMW, which experienced supply chain disruptions from China lockdowns and issued recall 21V096000 for rearview cameras.","BMW2022_p58_c2;NHTSA_21V096000_c0",
+Q47,multi_hop,"Which two customers accounted for 34% of Lear's 2022 sales and also secured GlobalFoundries chip deals?","General Motors (20%) and Ford (14%), both of which partnered with GlobalFoundries.","LEA2022_para115_c0;WIKI_2020_2023_global_chip_shortage_para35_c0",
+Q48,multi_hop,"How did Aptiv and BorgWarner both report exposure to Ford in their 2022 filings?","Ford was one of Aptiv's four largest customers and accounted for 13% of BorgWarner's 2022 sales.","APTV2022_para452_c0;BWA2022_para546_c0",
+Q49,multi_hop,"How much did the chipmaker holding 30% of the global automotive microcontroller market invest to restart its Kofu Factory in 2022?","Renesas Electronics supplies 30% of the global automotive microcontroller market and invested approximately ¥90 billion to restart its Kofu Factory.","WIKI_2020_2023_global_chip_shortage_para15_c0;WIKI_renesas_electronics_para42_c0",
+Q50,contradiction,"Do Continental's €13.3-13.8 billion expected Tires sales and €17.3-18.9 billion Group sales conflict?","Not a contradiction: different scope and reporting periods (2022 Tires segment vs 2026 Continental Group forecast).","CONTI2022_p106_c5;CONTI2025_p92_c2",scope and period difference
+Q51,contradiction,"Do the October 2020 Asahi Kasei fire and March 2021 Renesas Naka fire contradict each other?","Not a contradiction: different entities and dates (Asahi Kasei in Oct 2020 vs Renesas in March 2021).","WIKI_2020_2023_global_chip_shortage_para15_c0;WIKI_renesas_electronics_para11_c0",entity and period difference
+Q52,contradiction,"Do Continental's 2022 Tires sales outlook of €13.3-13.8 billion and 2026 Group sales outlook of €17.3-18.9 billion conflict?","Not a contradiction: different reporting periods and scope (2022 Tires sector vs 2026 Continental Group forecast).","CONTI2022_p106_c5;CONTI2025_p92_c2",period and scope difference
+Q53,contradiction,"Do BMW's report of supply chains holding up in 2022 and China lockdowns causing supply problems conflict?","Partial tension across contexts: BMW's supply chains held up overall in 2022 despite China lockdowns causing production problems.","BMW2022_p44_c8;BMW2022_p58_c2",nuanced tension
+Q54,contradiction,"Do TSMC's 20% price increase and United Microelectronics' 7-9% price increase conflict?","Not a contradiction: different entities (TSMC vs United Microelectronics).","WIKI_tsmc_para13_c0;WIKI_2020_2023_global_chip_shortage_para32_c0",entity difference
+Q55,unanswerable,"How many vehicles did Honda recall in 2019 due to fuel pump defects?",ABSTAIN,,not in corpus
+Q56,unanswerable,"What was Tesla's total battery production volume at Gigafactory Berlin in 2019?",ABSTAIN,,not in corpus
+Q57,unanswerable,"How much did Toyota invest in solid-state battery research during fiscal year 2018?",ABSTAIN,,not in corpus
+Q58,unanswerable,"Which semiconductor supplier caused Hyundai's assembly plant shutdown in South Korea in 2019?",ABSTAIN,,not in corpus
+Q59,unanswerable,"What percentage of Continental's revenue came from aerospace components in 2017?",ABSTAIN,,not in corpus
+Q60,unanswerable,"How many microchip fabs did Intel open in Germany during 2020?",ABSTAIN,,not in corpus
