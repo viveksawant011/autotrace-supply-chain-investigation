@@ -340,3 +340,18 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   remove them. Consequence for Req E: check reporting period before calling a conflict genuine.
 - **Limitations:** only 8 contradictions, all constructed; 3 period pairs predicted entailment
   (time span ignored); one sign-flip contradiction missed (P57).
+
+## D19. Multi-hop retrieval by query decomposition (Req D)
+
+- **What (`reasoning/decomposer.py`):** rule-based patterns. A (supplier named): hop 1 = its OEM
+  customers from stored relations; hop 2 = per OEM, hybrid search "<OEM> <topic>". B (OEM named):
+  hop 1 = its suppliers; hop 2 per supplier. C (other): one sub-question per company.
+  Hop-2 chunks must mention the company AND come from a different document than the hop-1 link;
+  an entity is answered only if both hops have evidence. The plan (sub-questions + evidence) is kept
+  as a reasoning trace.
+- **Observed (`report/evidence/multihop.txt`):** "Which carmakers could be hit if Aptiv runs short of
+  chips?" -> GM, Stellantis, Ford, each with an Aptiv 10-K link + Wikipedia exposure evidence
+  (5 documents combined). Volkswagen found in hop 1 but no exposure evidence -> not answered
+  (missing information). BMW's suppliers: only Visteon (relation coverage limit, D11).
+- **Limitation:** a single search also mentions the answer entities (3/3) but gives no link/exposure
+  pairing; the benefit of decomposition is measured in the "no decomposition" ablation.

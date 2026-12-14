@@ -1,0 +1,31 @@
+dense index: 1025 vectors (0 newly encoded)
+
+query: Which carmakers could be hit if Aptiv runs short of chips?
+   pattern A, topic: 'semiconductor chip shortage production impact'
+   - Who are the customers of Aptiv?                                -> {'General Motors': 'APTV2021_para49_c0', 'Volkswagen': 'APTV2021_para438_c0', 'Stellantis': 'APTV2021_para438_c0', 'Ford': 'APTV2022_para452_c0'}
+   - General Motors: semiconductor chip shortage production impact? -> ['WIKI_2020_2023_global_chip_shortage_para35_c0', 'WIKI_2020_2023_global_chip_shortage_para20_c0']
+   - Volkswagen: semiconductor chip shortage production impact?     -> []
+   - Stellantis: semiconductor chip shortage production impact?     -> ['WIKI_2020_2023_global_chip_shortage_para20_c1']
+   - Ford: semiconductor chip shortage production impact?           -> ['WIKI_2020_2023_global_chip_shortage_para20_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0']
+   ANSWER General Motors  link: APTV2021_para49_c0  exposure: ['WIKI_2020_2023_global_chip_shortage_para35_c0', 'WIKI_2020_2023_global_chip_shortage_para20_c0']
+   ANSWER Stellantis      link: APTV2021_para438_c0  exposure: ['WIKI_2020_2023_global_chip_shortage_para20_c1']
+   ANSWER Ford            link: APTV2022_para452_c0  exposure: ['WIKI_2020_2023_global_chip_shortage_para20_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0']
+   documents combined: 5
+   single search top-10 mentions 3 of 3 answer entities: ['General Motors', 'Stellantis', 'Ford']
+
+query: Which suppliers of BMW were affected by the chip shortage?
+   pattern B, topic: 'semiconductor chip shortage production impact'
+   - Who are the suppliers of BMW?                                  -> {'Visteon': 'VC2021_para8_c0'}
+   - Visteon: semiconductor chip shortage production impact?        -> ['VC2022_para119_c0', 'VC2021_para122_c0']
+   ANSWER Visteon         link: VC2021_para8_c0  exposure: ['VC2022_para119_c0', 'VC2021_para122_c0']
+   documents combined: 3
+   single search top-10 mentions 1 of 1 answer entities: ['Visteon']
+
+query: Compare how Visteon and Ford describe the semiconductor shortage
+   pattern C, topic: 'semiconductor chip shortage production impact'
+   - Ford: semiconductor chip shortage production impact?           -> ['WIKI_2020_2023_global_chip_shortage_para20_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0']
+   - Visteon: semiconductor chip shortage production impact?        -> ['VC2022_para119_c0', 'VC2021_para122_c0']
+   ANSWER Ford            link: None  exposure: ['WIKI_2020_2023_global_chip_shortage_para20_c0', 'WIKI_2020_2023_global_chip_shortage_para35_c0']
+   ANSWER Visteon         link: None  exposure: ['VC2022_para119_c0', 'VC2021_para122_c0']
+   documents combined: 4
+   single search top-10 mentions 2 of 2 answer entities: ['Ford', 'Visteon']
