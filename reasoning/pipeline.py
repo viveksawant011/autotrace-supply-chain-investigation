@@ -31,7 +31,7 @@ class AutoTrace:
         start = time.perf_counter()
         intent, prob = self.router.intent.predict(query) if self.router.intent else ("-", 0.0)
         plan = None
-        if decompose and strategy == "auto" and intent == "multi_hop":
+        if decompose and intent == "multi_hop":            # decomposition independent of the router ablation
             plan = self.multihop.run(query)
             chunks = [c for a in plan["answer"] for c in [a.get("link_evidence")] + a["exposure_evidence"] if c]
         else:

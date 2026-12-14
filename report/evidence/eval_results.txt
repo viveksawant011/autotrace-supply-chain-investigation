@@ -1,0 +1,35 @@
+dense index: 1025 vectors (0 newly encoded)
+RETRIEVAL (54 answerable questions)
+strategy      R@5   R@10    MRR  nDCG@10
+bm25        0.759  0.852  0.682    0.695
+dense       0.731  0.833  0.571    0.612
+entity      0.278  0.361  0.195    0.225
+hybrid      0.787  0.870  0.705    0.720
+auto        0.713  0.833  0.630    0.669
+system      0.565  0.657  0.476    0.527
+
+Recall@10 per category:
+strategy    contradictio       lexical     multi_hop    relational      semantic      temporal
+bm25               1.000         0.800         0.600         1.000         0.800         1.000
+dense              0.875         1.000         0.500         1.000         0.800         0.875
+hybrid             1.000         0.900         0.600         1.000         0.800         1.000
+auto               1.000         0.800         0.600         1.000         0.700         1.000
+system             0.938         0.700         0.500         0.500         0.500         0.875
+
+ANSWERS (60 questions)
+config             answered abstain ok  best F1 ref recall cite hit false genuine  sec/q
+full                  0.870      0.500    0.304      0.540    0.685         0.250   0.97
+no_router             0.870      0.500    0.307      0.542    0.685         0.250   0.94
+no_decomposition      1.000      0.500    0.373      0.732    0.833         0.250   1.05
+no_verifier           0.889      0.167    0.309      0.551    0.685         0.250   0.19
+
+full system per category (cite hit / best F1 / answered):
+   contradiction  1.00 / 0.18 / 8/8
+   lexical        0.70 / 0.37 / 9/10
+   multi_hop      0.70 / 0.21 / 8/10
+   relational     0.50 / 0.24 / 7/8
+   semantic       0.50 / 0.30 / 8/10
+   temporal       0.75 / 0.40 / 7/8
+   unanswerable   0.00 / 0.00 / 3/6
+mean time per stage (full): {'retrieval': 0.05, 'evidence': 0.22, 'verification': 0.69}
+per-question results -> report/evidence/eval_per_question.csv

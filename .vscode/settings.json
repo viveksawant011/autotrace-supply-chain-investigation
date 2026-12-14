@@ -1,3 +1,8 @@
 {
-  "python.analysis.extraPaths": ["retrieval", "ingest"]
+  "python.analysis.extraPaths": [
+    "retrieval",
+    "ingest",
+    "evaluation",
+    "reasoning"
+  ]
 }
