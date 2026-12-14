@@ -308,3 +308,14 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
 - **Error:** "Trace how a microcontroller shortage at Renesas affects German carmakers" -> semantic
   (true multi_hop): templates always name an OEM; this query says "German carmakers".
 - **Limitation:** test queries are template-like; the 60-query evaluation measures real performance.
+
+## D17. Intent model in the router (Req B/C)
+
+- `retrieval/router.py`: the fine-tuned intent classifier (D16) predicts the query type (softmax
+  probability shown); regex rules kept as fallback and as baseline (strategy="rules"). New weights:
+  multi_hop all retrievers 1.0; contradiction BM25/dense 1.0, entity 0.5.
+- Observed (`report/evidence/router_intent.txt`): agrees with the rules on exact, relational,
+  temporal and semantic queries (prob. 0.86-0.91; "airbag recall" 0.52); recognises multi_hop (0.81)
+  and contradiction (0.88), where the rules answer semantic / temporal.
+- Gaps shown: the multi-hop query retrieves only Aptiv paragraphs (needs decomposition, Req D);
+  the contradiction query retrieves only BMW pages, no Wikipedia (needs per-source evidence, Req E).

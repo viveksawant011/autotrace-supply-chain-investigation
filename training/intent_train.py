@@ -23,7 +23,7 @@ from sklearn.pipeline import make_pipeline
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 sys.path.insert(0, "retrieval")
-from router import route                       # noqa: E402
+from router import route_rules as route       # type: ignore     # noqa: E402
 
 MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 OUT_DIR = pathlib.Path("models/intent")

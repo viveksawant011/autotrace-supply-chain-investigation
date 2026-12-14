@@ -1,0 +1,57 @@
+dense index: 1025 vectors (0 newly encoded)
+
+query: 20V601000
+   intent model: exact (0.91)   rules: exact
+   0.0207  NHTSA_20V601000_c0                     bm25#1, dense#10             NHTSA recall 20V601000
+   0.0049  NHTSA_20V504000_c0                     dense#1                      NHTSA recall 20V504000
+   0.0048  NHTSA_22V086000_c0                     dense#2                      NHTSA recall 22V086000
+   0.0048  NHTSA_22V861000_c0                     dense#3                      NHTSA recall 22V861000
+   0.0047  NHTSA_21V096000_c0                     dense#4                      NHTSA recall 21V096000
+
+query: Which suppliers serve BMW?
+   intent model: relational (0.87)   rules: relational
+   0.0462  VC2022_para28_c0                       dense#9, entity#3            VISTEON CORP 10-K FY2022, paragraph 28
+   0.0453  BMW2022_p110_c6                        bm25#37, dense#30, entity#9  BMW Group Report 2022, p. 110
+   0.0425  BMW2025_p255_c3                        bm25#20, dense#24, entity#22 BMW Group Report 2025, p. 255
+   0.0420  BMW2022_p133_c7                        bm25#14, dense#3, entity#43  BMW Group Report 2022, p. 133
+   0.0405  BMW2025_p228_c5                        dense#34, entity#7           BMW Group Report 2025, p. 228
+
+query: What happened to Renesas in 2021?
+   intent model: temporal (0.87)   rules: temporal
+   0.0431  WIKI_renesas_electronics_para42_c0     bm25#4, dense#1, entity#3    Wikipedia: Renesas Electronics, paragraph 42
+   0.0424  WIKI_renesas_electronics_para16_c0     bm25#2, dense#2, entity#9    Wikipedia: Renesas Electronics, paragraph 16
+   0.0424  WIKI_2020_2023_global_chip_shortage_para15_c0 bm25#1, dense#9, entity#1    Wikipedia: 2020–2023 global chip shortage, pa
+   0.0423  WIKI_renesas_electronics_para40_c0     bm25#3, dense#6, entity#2    Wikipedia: Renesas Electronics, paragraph 40
+   0.0416  WIKI_renesas_electronics_para1_c0      bm25#7, dense#3, entity#5    Wikipedia: Renesas Electronics, paragraph 1
+
+query: airbag recall
+   intent model: semantic (0.52)   rules: semantic
+   0.0328  BMW2025_p321_c3                        bm25#1, dense#1              BMW Group Report 2025, p. 321
+   0.0320  NHTSA_19V218000_c0                     bm25#2, dense#3              NHTSA recall 19V218000
+   0.0284  BMW2025_p321_c2                        bm25#4, dense#18             BMW Group Report 2025, p. 321
+   0.0279  BMW2022_p205_c3                        bm25#3, dense#23             BMW Group Report 2022, p. 205
+   0.0278  NHTSA_21V159000_c0                     bm25#22, dense#4             NHTSA recall 21V159000
+
+query: chip crisis hits carmakers
+   intent model: semantic (0.86)   rules: semantic
+   0.0318  WIKI_2021_2023_global_supply_chain_crisis_para2_c0 bm25#2, dense#4              Wikipedia: 2021–2023 global supply chain cris
+   0.0313  WIKI_2020_2023_global_chip_shortage_para6_c0 bm25#3, dense#5              Wikipedia: 2020–2023 global chip shortage, pa
+   0.0292  WIKI_2020_2023_global_chip_shortage_para5_c0 bm25#18, dense#1             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0292  WIKI_2020_2023_global_chip_shortage_para20_c0 bm25#15, dense#3             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0277  WIKI_2020_2023_global_chip_shortage_para35_c0 bm25#16, dense#9             Wikipedia: 2020–2023 global chip shortage, pa
+
+query: Which carmakers could be hit if Aptiv runs short of chips?
+   intent model: multi_hop (0.81)   rules: semantic
+   0.0391  APTV2021_para438_c0                    bm25#10, dense#10, entity#35 Aptiv PLC 10-K FY2021, paragraph 438
+   0.0310  APTV2022_para452_c0                    bm25#5, dense#4              Aptiv PLC 10-K FY2022, paragraph 452
+   0.0287  WIKI_2020_2023_global_chip_shortage_para35_c0 bm25#21, dense#1             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0284  WIKI_2020_2023_global_chip_shortage_para20_c0 bm25#20, dense#3             Wikipedia: 2020–2023 global chip shortage, pa
+   0.0280  APTV2022_para92_c0                     dense#24, entity#2           Aptiv PLC 10-K FY2022, paragraph 92
+
+query: Do BMW's reports and Wikipedia disagree about 2021 production?
+   intent model: contradiction (0.88)   rules: temporal
+   0.0382  BMW2022_p75_c4                         bm25#5, dense#3, entity#12   BMW Group Report 2022, p. 75
+   0.0342  BMW2022_p58_c7                         bm25#25, dense#4, entity#13  BMW Group Report 2022, p. 58
+   0.0314  BMW2022_p71_c0                         bm25#16, dense#23, entity#21 BMW Group Report 2022, p. 71
+   0.0289  BMW2022_p55_c3                         bm25#6, dense#13             BMW Group Report 2022, p. 55
+   0.0273  BMW2022_p101_c0                        bm25#9, dense#18             BMW Group Report 2022, p. 101
