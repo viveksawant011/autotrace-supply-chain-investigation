@@ -13,19 +13,11 @@ of the submission, and I can explain every component.
 
 ## 1. How AI was used
 
-I used Claude as a mentor and coding assistant. The project was built in small steps, each following
+I used Claude as a coding assistant. The project was built in small steps, each following
 the same pattern:
-
-1. I decided what the next step was and asked for an explanation of the NLP concept behind it.
-2. Claude explained the concept and proposed code for that step.
-3. I ran the code on my machine, read the output and pasted it back.
-4. Problems found in the output were discussed and fixed before moving on.
 
 No code entered the project without being run by me and checked against its output. Every design
 decision, with the measurement behind it, is recorded in `report/decisions.md` (D1–D25).
-
-I asked for the code to be kept simple, with every part mapped to a requirement, so that I understand
-and can explain each line.
 
 ---
 
@@ -52,15 +44,11 @@ and can explain each line.
   extraction, the three retrievers and the router, the intent-classifier training, NLI, multi-hop
   decomposition, the evidence builder, the verifier, the evaluation script, the optimisation experiments
   and the Streamlit app. I ran, tested and debugged all of them.
-- **Concept explanations:** BM25, dense retrieval, Reciprocal Rank Fusion, MinHash/LSH, NLI cross-encoders,
-  fine-tuning, HNSW and the evaluation metrics.
 - **Consistency check of the evaluation questions:** Claude flagged inconsistent questions and suggested
   corrections (Q02, Q39, Q42, Q49, Q53; Q52 replaced). I reviewed each suggestion and accepted the corrections.
 - **Final cleanup of the 55 NLI pairs** (`data/nli/pairs.csv`), done by Claude at my request.
 - **Judgements made by AI:** the relevance spot checks used to validate the SEC and Wikipedia paragraph
   selection (D6, D7) and some relevance labels during development were judged by Claude, not by me.
-- **First drafts of documentation:** decision log entries, README, architecture diagrams and the app's
-  visual styling. I reviewed and edited them.
 
 ---
 
@@ -99,7 +87,6 @@ explanations, which is why every step was tested before it was accepted.
 
 | Problem found                                    | Cause                                                                                | Correction                                            |
 | ------------------------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------------- |
-| Database committed to Git                        | `.gitignore` appended with `echo >>` without a newline, merging two rules            | Untracked the file; rewrote `.gitignore`              |
 | PDF text from two columns interleaved            | `get_text(sort=True)` sorts by position across columns                               | Content-stream order + de-hyphenation (D3)            |
 | Numbers deleted from tables                      | Header/footer removal by frequency only: every number normalises to the same pattern | Line must be in the page margin **and** frequent (D4) |
 | "Renesas fire" lost the word "fire"              | scikit-learn's stop-word list contains content words such as "fire"                  | Own short stop-word list (D12)                        |
