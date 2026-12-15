@@ -421,14 +421,14 @@ Each entry: what we decided, why, and the evidence (numbers we measured).
   chunks, so in this extractive design the verifier mainly drives coverage and abstention. Near-duplicate
   FY2021/FY2022 facts are shown twice; all facts of one question can come from a single company.
 
-## D23. Official evaluation on the frozen 60-question set (Req 5)
+## D23. Official evaluation on the frozen 60-question set (Evaluation)
 
 - **Retrieval (54 answerable):** hybrid R@10 0.870 / MRR 0.705 / nDCG 0.720 (best); BM25 0.852 / 0.682 / 0.695;
   dense 0.833 / 0.571 / 0.612; entity 0.361; router 0.833 / 0.630 / 0.669; full system 0.657 / 0.476 / 0.527
   (passes only 8 chunks; decomposer path replaces ranked results). Bias: gold chunks were found with a
   BM25 + dense search tool.
 - **Answers (`report/evidence/eval_results.txt`):** full: answered 0.870, unanswerable abstained 3/6,
-  ref recall 0.540, cite hit 0.685, false genuine conflict 2/8, 0.97 s/question.
+  ref recall 0.540, cite hit 0.685 (0.667 after the metric correction in D26), false genuine conflict 2/8, 0.97 s/question.
   Ablations: no router ~ unchanged (cite 0.685); no decomposition better (answered 1.000, ref recall 0.732,
   cite 0.833); no verifier: abstention 1/6, 0.19 s/question (verifier = 72 % of runtime).
 - **Failure analysis (`report/evidence/eval_per_question.csv`):**
@@ -464,12 +464,12 @@ They are tuned on the test set, so these numbers are optimistic and are reported
   | Answered (54 answerable)   | 0.870         | 0.963         |
   | Unanswerable abstained     | 3/6           | 4/6           |
   | Ref recall                 | 0.540         | 0.672         |
-  | Cite hit                   | 0.685         | 0.796         |
+  | Cite hit (corrected, D26)  | 0.667         | 0.759         |
   | System R@10 / nDCG@10      | 0.657 / 0.527 | 0.778 / 0.608 |
   | False genuine conflict (8) | 2/8           | 2/8           |
 
 - **Ablations after the fixes:** no decomposition = full (decomposition adds plan, inferences and missing items,
-  not better facts); no router slightly better (cite hit 0.833) -> the simple hybrid remains the strongest
+  not better facts); no router slightly better (cite hit 0.796, corrected in D26) -> the simple hybrid remains the strongest
   retriever; no verifier: 0/6 abstentions, 0.24 s vs 0.95 s per question (verifier = ~72 % of runtime).
 - **Still open:** 2/6 unanswerable answered; semantic cite hit 0.60; conflict tagger lacks a "different object"
   reason (2/8 false genuine).
@@ -479,15 +479,51 @@ They are tuned on the test set, so these numbers are optimistic and are reported
 Evidence: report/evidence/grid_chunks.txt, grid_depth.txt, grid_ann.txt, grid_context.txt
 (54 answerable + 6 unanswerable frozen questions; retrieval quality at document level.)
 
-| Setting         | Options tested                           | Chosen               | Why                                                                                                                                                                                                                                                         |
-| --------------- | ---------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Chunk size      | 128 / 256 / 512 words                    | **128 (overlap 32)** | MiniLM truncates 38% of 256-word and 33% of 512-word chunks (256-token limit); R@10 falls 0.889 → 0.880 → 0.870. Larger chunks are ~30% faster per query but lose recall.                                                                                   |
-| Embedding model | MiniLM (22M) vs bge-small (33M)          | **MiniLM**           | bge-small R@10 0.935 vs 0.889 (+0.046), but SE ≈ 0.041 at n=54 (~1 SE, not significant); 1.7× encoding time; switching would invalidate the frozen evaluation. Noted as future work.                                                                        |
-| Retrieval depth | k = 3 / 5 / 10 / 20                      | **10**               | R@k 0.769 / 0.843 / 0.889 / 0.944; diminishing gain per extra chunk (0.037 → 0.006).                                                                                                                                                                        |
-| Context length  | 1 / 3 / 5 / 8 / 10 chunks                | **8**                | Cite hit 0.481 → 0.796 → 0.833; time 0.77 → 1.33 → 1.48 s. k=3 loses 7 cite hits (~2.4 SE); k=10 gains 2 (<1 SE) for +11% time. k=8 was fixed before this test, so not tuned on the test set. Abstention 5/6 → 4/6 as context grows (n=6, indicative only). |
-| Index           | Flat (exact) vs HNSW (M=32, efSearch=64) | **Flat**             | 1,025 vectors: both <0.1 ms/query, identical results. 100k synthetic: HNSW 20× faster (0.10 vs 2.08 ms) but recall@10 0.863. Flat scales linearly (~20 ms at 1M vectors), so HNSW only pays off at around 1M vectors.                                       |
+| Setting         | Options tested                           | Chosen               | Why                                                                                                                                                                                                                                                                                         |
+| --------------- | ---------------------------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Chunk size      | 128 / 256 / 512 words                    | **128 (overlap 32)** | MiniLM truncates 38% of 256-word and 33% of 512-word chunks (256-token limit); R@10 falls 0.889 → 0.880 → 0.870. Larger chunks are ~30% faster per query but lose recall.                                                                                                                   |
+| Embedding model | MiniLM (22M) vs bge-small (33M)          | **MiniLM**           | bge-small R@10 0.935 vs 0.889 (+0.046), but SE ≈ 0.041 at n=54 (~1 SE, not significant); 1.7× encoding time; switching would invalidate the frozen evaluation. Noted as future work.                                                                                                        |
+| Retrieval depth | k = 3 / 5 / 10 / 20                      | **10**               | R@k 0.769 / 0.843 / 0.889 / 0.944; diminishing gain per extra chunk (0.037 → 0.006).                                                                                                                                                                                                        |
+| Context length  | 1 / 3 / 5 / 8 / 10 chunks                | **8**                | Cite hit (corrected, D26) 0.481 → 0.759 → 0.815; time 0.72 → 1.29 → 1.33 s (single thread). k=3 loses 6 cite hits (~1.9 SE); k=10 gains 3 (~1 SE) for +3% time. k=8 was fixed before this test, so not tuned on the test set. Abstention 5/6 → 4/6 as context grows (n=6, indicative only). |
+| Index           | Flat (exact) vs HNSW (M=32, efSearch=64) | **Flat**             | 1,025 vectors: both <0.1 ms/query, identical results. 100k synthetic: HNSW 20× faster (0.10 vs 2.08 ms) but recall@10 0.863. Flat scales linearly (~20 ms at 1M vectors), so HNSW only pays off at around 1M vectors.                                                                       |
 
 **Bottleneck:** verification (NLI on every sentence) is 77–90% of query time; retrieval is ~8 ms.
 Optimising the index is irrelevant at this scale; context length is the setting that matters.
 **Reproducibility:** on macOS, import torch before faiss and run with OMP_NUM_THREADS=1
 (otherwise the two OpenMP runtimes can segfault).
+
+## D26. Final review: metric correction, intent model on real questions, final recommendation
+
+Changes made during the final review, after D25. None of them changes the system's behaviour except the app's
+default strategy.
+
+- **Metric correction (`evaluation/run_eval.py`, `optimisation/grid.py`):** "cite hit" counted a question as a hit
+  even when the system abstained, although an abstention shows no facts. It now requires an answer.
+  Re-scored from the saved per-question files (`evaluation/recheck_saved.py`, `report/evidence/eval_recheck.txt`):
+
+  | Configuration    | Frozen, reported -> corrected | Post-hoc, reported -> corrected |
+  | ---------------- | ----------------------------- | ------------------------------- |
+  | full             | 0.685 -> 0.667                | 0.796 -> 0.759                  |
+  | no_router        | 0.685 -> 0.667                | 0.833 -> 0.796                  |
+  | no_decomposition | 0.833 -> 0.833                | 0.796 -> 0.759                  |
+  | no_verifier      | 0.685 -> 0.685                | 0.796 -> 0.796                  |
+
+  The post-hoc evaluation and the context experiment were re-run with the corrected metric
+  (`eval_results_posthoc.txt`, `grid_context.txt`); all other metrics are unchanged.
+
+- **Intent model on the real evaluation questions:** 25/54 correct (0.463), against 0.985 on its own held-out
+  test set (D16). Main confusions: semantic -> temporal (6/10), multi-hop -> temporal (5/10),
+  relational -> multi-hop (5/8), lexical -> temporal (4/10). Cause: the training and test queries came from the
+  same templates and short hand-written queries, so the held-out test measured template wording, not real
+  questions (distribution shift). This explains why the intent router is below the simple hybrid
+  (R@10 0.833 vs 0.870) and why decomposition was triggered on non-multi-hop questions (D23).
+- **Final recommendation:** use the **hybrid** retriever (BM25 + dense, equal weights, RRF) as the default; it is
+  the best retriever in every measurement (D23, D24) and the "no router" configuration also gives the best answers
+  (post-hoc cite hit 0.796 vs 0.759, ref recall 0.706 vs 0.672). The app now starts with hybrid; the intent router
+  stays available as an option. Not re-tuned further, to avoid more tuning on the test set.
+- **Timing note:** the re-runs used `OMP_NUM_THREADS=1` (single thread, D25), so seconds per question are higher
+  (1.40 vs 0.95 s); quality metrics are identical.
+- **Smaller fixes:** Wikipedia collection now downloads the pinned revisions from the catalogue
+  (`ingest/collect_wikipedia.py`); uploads keep their predicted document type in the title (`app/upload.py`);
+  the app shows the numbered evidence sections (1-5), the actual retriever weights, and every passage passed to
+  the evidence builder with its origin (fused ranking or multi-hop plan).

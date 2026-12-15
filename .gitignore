@@ -8,3 +8,4 @@ data/processed/
 data/scratch/
 data/*.db
 models/
+.vscode/

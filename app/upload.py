@@ -78,7 +78,7 @@ def ingest(conn, nlp, router, name, data, company=None, period=None):
         doc_type, confidence = classify(text)
         duplicate = find_duplicate(conn, text)              # check BEFORE storing (else it finds itself)
         stored = add_document(conn, {
-            "doc_id": doc_id, "source": "upload", "title": f"{name}, {part}", "company": company,
+            "doc_id": doc_id, "source": "upload", "title": f"{name}, {part} [{doc_type}]", "company": company,
             "period": period, "published": datetime.date.today().isoformat(), "url": None,
             "licence": "uploaded by user", "text": text})
         if stored:

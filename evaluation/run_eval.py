@@ -96,7 +96,8 @@ for name, kwargs in configs.items():
                "best_f1": 0.0 if res["abstain"] else max((token_f1(f["text"], r["reference_answer"]) for f in facts),
                                                           default=0.0),
                "ref_recall": 0.0 if res["abstain"] else len(fact_tokens & ref_tokens) / max(len(ref_tokens), 1),
-               "cite_hit": any(f["chunk_id"] in gold[r["qid"]] for f in facts),
+               # an abstention shows no answer, so it cannot earn a citation hit (fixed after D25, see D26)
+               "cite_hit": not res["abstain"] and any(f["chunk_id"] in gold[r["qid"]] for f in facts),
                "genuine_conflict": any(c["reason"] == "genuine" for c in res["sections"]["conflicting"]),
                "seconds": sum(res["timing"].values())}
         recs.append(rec)
@@ -124,6 +125,16 @@ for res in full_results.values():
     for k_, v in res["timing"].items():
         stage[k_].append(v)
 print("mean time per stage (full):", {k_: round(statistics.mean(v), 2) for k_, v in stage.items()})
+
+# intent model on the REAL evaluation questions (its own test set used template wording, D16)
+EXPECTED = {"lexical": "exact", "semantic": "semantic", "temporal": "temporal", "relational": "relational",
+            "multi_hop": "multi_hop", "contradiction": "contradiction"}
+pairs = [(EXPECTED[x["category"]], x["intent"]) for x in full if x["category"] in EXPECTED]
+print(f"\nintent accuracy on the {len(pairs)} answerable evaluation questions: "
+      f"{sum(a == b for a, b in pairs) / len(pairs):.3f}")
+for cat in sorted(set(EXPECTED.values())):
+    got = collections.Counter(b for a, b in pairs if a == cat)
+    print(f"   {cat:<14} -> {dict(got)}")
 
 with open("report/evidence/eval_per_question.csv", "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=per_question[0].keys())

@@ -121,7 +121,7 @@ def experiment_context():
             for r, x in text)
         print(f"{k:>7}{sum(not x['abstain'] for _, x in ans) / len(ans):>10.3f}"
               f"{sum(x['abstain'] for x in una) / len(una):>11.3f}{ref_recall:>11.3f}"
-              f"{sum(any(f['chunk_id'] in gold[r['qid']] for f in x['verified']) for r, x in ans) / len(ans):>9.3f}"
+              f"{sum(not x['abstain'] and any(f['chunk_id'] in gold[r['qid']] for f in x['verified']) for r, x in ans) / len(ans):>9.3f}"
               + "".join(f"{statistics.mean(x['timing'][s] for _, x in res):>{w}.2f}" for s, w in
                         (("evidence", 11), ("verification", 9)))
               + f"{statistics.mean(sum(x['timing'].values()) for _, x in res):>8.2f}")

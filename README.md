@@ -75,24 +75,28 @@ questions; answers on all 60 frozen questions (6 of them unanswerable by design)
 **Answers, full system.** The frozen result is the official one. The post-hoc column shows the same test
 set after three fixes made _after_ seeing the frozen results (D24), so it is optimistic.
 
-| Metric                                                | Frozen (D23) | Post-hoc (D24) |
-| ----------------------------------------------------- | ------------ | -------------- |
-| Answered (54 answerable)                              | 0.870        | 0.963          |
-| Unanswerable correctly abstained                      | 3/6          | 4/6            |
-| Reference recall                                      | 0.540        | 0.672          |
-| Citation hit (a cited fact comes from a gold passage) | 0.685        | 0.796          |
-| False "genuine conflict" (8 contradiction questions)  | 2/8          | 2/8            |
-| Time per question                                     | 0.97 s       | 0.95 s         |
+| Metric                                                              | Frozen (D23) | Post-hoc (D24)                  |
+| ------------------------------------------------------------------- | ------------ | ------------------------------- |
+| Answered (54 answerable)                                            | 0.870        | 0.963                           |
+| Unanswerable correctly abstained                                    | 3/6          | 4/6                             |
+| Reference recall                                                    | 0.540        | 0.672                           |
+| Citation hit (answered, and a cited fact comes from a gold passage) | 0.667        | 0.759                           |
+| False "genuine conflict" (8 contradiction questions)                | 2/8          | 2/8                             |
+| Time per question                                                   | 0.97 s       | 0.95 s (1.40 s single-threaded) |
 
 **Components against their baselines**
 
-| Component                                   | Baseline                            | Model                                     | Evidence             |
-| ------------------------------------------- | ----------------------------------- | ----------------------------------------- | -------------------- |
-| Query intent (66 held-out queries)          | rules 0.606 / TF-IDF 0.864 accuracy | fine-tuned MiniLM **0.985**               | `intent.txt`         |
-| NLI (55 hand-labelled pairs)                | lexical overlap 0.582 accuracy      | DeBERTa-v3-small **0.818**                | `nli.txt`            |
-| Verifier (39 test claims)                   | NLI only F1 0.968                   | NLI + number + entity checks **F1 1.000** | `verifier.txt`       |
-| Document type (452 docs, grouped 5-fold CV) | majority class macro-F1 0.191       | TF-IDF + LogReg, names masked **0.836**   | `step25_doctype.txt` |
-| Near-duplicates (vs brute force)            | brute force 0.97 s                  | MinHash + LSH 0.55 s, recall 57/60        | `step22_dedup.txt`   |
+| Component                                   | Baseline                            | Model                                                 | Evidence             |
+| ------------------------------------------- | ----------------------------------- | ----------------------------------------------------- | -------------------- |
+| Query intent (66 held-out queries)          | rules 0.606 / TF-IDF 0.864 accuracy | fine-tuned MiniLM **0.985**                           | `intent.txt`         |
+| Query intent (54 real evaluation questions) | –                                   | fine-tuned MiniLM **0.463** (distribution shift, D26) | `eval_recheck.txt`   |
+| NLI (55 hand-labelled pairs)                | lexical overlap 0.582 accuracy      | DeBERTa-v3-small **0.818**                            | `nli.txt`            |
+| Verifier (39 test claims)                   | NLI only F1 0.968                   | NLI + number + entity checks **F1 1.000**             | `verifier.txt`       |
+| Document type (452 docs, grouped 5-fold CV) | majority class macro-F1 0.191       | TF-IDF + LogReg, names masked **0.836**               | `step25_doctype.txt` |
+| Near-duplicates (vs brute force)            | brute force 0.97 s                  | MinHash + LSH 0.55 s, recall 57/60                    | `step22_dedup.txt`   |
+
+Citation hits were corrected after the final review so that an abstention never counts as a hit (D26).
+**Recommended configuration:** the hybrid retriever, which is best in every measurement; the app uses it by default.
 
 With 54 questions, a 95 % confidence interval is roughly ±12 percentage points, and abstention rests on
 only 6 questions. Small differences between configurations are therefore not significant (see D23–D25).
@@ -162,8 +166,8 @@ document, the source URL, retrieval date, licence and the identifier that pins t
 - **SEC EDGAR** requires a User-Agent that identifies you and allows at most 10 requests per second.
   Replace the name and e-mail in `HEADERS` in `ingest/collect_sec.py` (and in `ingest/collect_wikipedia.py`)
   with your own before running them.
-- **Wikipedia** is used through the MediaWiki API. Re-running the script fetches the _current_ article; the
-  exact text used in this project is the revision linked in the catalogue (`...index.php?oldid=<revision_id>`).
+- **Wikipedia** is used through the MediaWiki API. When the catalogue exists, the script downloads exactly the
+  revisions listed in it (`oldid`), so the text is the same as in this project.
 - **NHTSA**: the API keeps adding new recalls, so re-running the collection scripts can return a different set
   of campaigns. The 62 campaigns used are listed in `nhtsa_catalogue.csv`.
 
@@ -213,6 +217,7 @@ python reasoning/pipeline.py                 # end-to-end demo questions
 
 # 5. Evaluation and optimisation
 python evaluation/run_eval.py                # 60 frozen questions, baselines, ablations
+python evaluation/recheck_saved.py           # corrected cite hit + intent accuracy from saved results (D26)
 python optimisation/grid.py chunks
 python optimisation/grid.py depth
 python optimisation/grid.py ann
@@ -262,21 +267,21 @@ python app/upload.py reset
 
 ## 8. Model configuration
 
-| Component                 | Model / method                                                              | Key settings                                                                    | Saved to                | Rebuilt by                 |
-| ------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------- | -------------------------- |
-| Chunking                  | fixed word windows                                                          | 128 words, 32-word overlap                                                      | database                | `ingest/build_db.py`       |
-| Near-duplicates           | MinHash + LSH (datasketch)                                                  | word 5-gram shingles, 128 permutations, Jaccard ≥ 0.8                           | `duplicates` table      | `ingest/dedup.py`          |
-| Document type             | TF-IDF (1–2 grams, min_df 2, sublinear tf) + logistic regression (balanced) | capitalised words masked                                                        | `models/doctype.joblib` | `ingest/doctype.py`        |
-| NER                       | spaCy `en_core_web_sm` + EntityRuler gazetteer                              | 25 companies + NHTSA, each with a canonical ID                                  | `entities` table        | `ingest/ner.py`            |
-| Relations                 | rules on the spaCy dependency parse                                         | customer rule + subject–verb–object rule                                        | `relations` table       | `ingest/relations.py`      |
-| Keyword search            | BM25, own implementation                                                    | k1 = 1.5, b = 0.75, IDF = ln(1 + (N − n + 0.5)/(n + 0.5)), Porter stemming      | in memory               | at start-up                |
-| Meaning search            | `sentence-transformers/all-MiniLM-L6-v2` + FAISS `IndexFlatIP`              | 384-d, normalised vectors (cosine), exact search                                | `models/dense.faiss`    | `retrieval/dense.py`       |
-| Intent classifier         | `all-MiniLM-L6-v2`, fine-tuned (all weights)                                | 6 classes, 10 epochs, batch 16, AdamW lr 5e-5, seed 42                          | `models/intent/`        | `training/intent_train.py` |
-| Fusion                    | Reciprocal Rank Fusion                                                      | K = 60, 50 results per retriever, weights per intent (`retrieval/router.py`)    | –                       | –                          |
-| NLI                       | `cross-encoder/nli-deberta-v3-small` (pretrained, not fine-tuned)           | 3 labels: contradiction / entailment / neutral                                  | Hugging Face cache      | downloaded                 |
-| Evidence builder          | MiniLM similarity + NLI                                                     | support if similarity ≥ 0.35; conflicts checked for pairs with similarity ≥ 0.6 | –                       | –                          |
-| Verifier                  | NLI + number and entity checks                                              | supported if score ≥ 0.5; abstain if coverage < 0.5                             | –                       | –                          |
-| Final configuration (D25) | –                                                                           | 128-word chunks, MiniLM, exact index, 8 passages per answer                     | –                       | –                          |
+| Component                      | Model / method                                                              | Key settings                                                                    | Saved to                | Rebuilt by                 |
+| ------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------- | -------------------------- |
+| Chunking                       | fixed word windows                                                          | 128 words, 32-word overlap                                                      | database                | `ingest/build_db.py`       |
+| Near-duplicates                | MinHash + LSH (datasketch)                                                  | word 5-gram shingles, 128 permutations, Jaccard ≥ 0.8                           | `duplicates` table      | `ingest/dedup.py`          |
+| Document type                  | TF-IDF (1–2 grams, min_df 2, sublinear tf) + logistic regression (balanced) | capitalised words masked                                                        | `models/doctype.joblib` | `ingest/doctype.py`        |
+| NER                            | spaCy `en_core_web_sm` + EntityRuler gazetteer                              | 25 companies + NHTSA, each with a canonical ID                                  | `entities` table        | `ingest/ner.py`            |
+| Relations                      | rules on the spaCy dependency parse                                         | customer rule + subject–verb–object rule                                        | `relations` table       | `ingest/relations.py`      |
+| Keyword search                 | BM25, own implementation                                                    | k1 = 1.5, b = 0.75, IDF = ln(1 + (N − n + 0.5)/(n + 0.5)), Porter stemming      | in memory               | at start-up                |
+| Meaning search                 | `sentence-transformers/all-MiniLM-L6-v2` + FAISS `IndexFlatIP`              | 384-d, normalised vectors (cosine), exact search                                | `models/dense.faiss`    | `retrieval/dense.py`       |
+| Intent classifier              | `all-MiniLM-L6-v2`, fine-tuned (all weights)                                | 6 classes, 10 epochs, batch 16, AdamW lr 5e-5, seed 42                          | `models/intent/`        | `training/intent_train.py` |
+| Fusion                         | Reciprocal Rank Fusion                                                      | K = 60, 50 results per retriever, weights per intent (`retrieval/router.py`)    | –                       | –                          |
+| NLI                            | `cross-encoder/nli-deberta-v3-small` (pretrained, not fine-tuned)           | 3 labels: contradiction / entailment / neutral                                  | Hugging Face cache      | downloaded                 |
+| Evidence builder               | MiniLM similarity + NLI                                                     | support if similarity ≥ 0.35; conflicts checked for pairs with similarity ≥ 0.6 | –                       | –                          |
+| Verifier                       | NLI + number and entity checks                                              | supported if score ≥ 0.5; abstain if coverage < 0.5                             | –                       | –                          |
+| Final configuration (D25, D26) | –                                                                           | 128-word chunks, MiniLM, exact index, 8 passages per answer, hybrid retrieval   | –                       | –                          |
 
 ---
 
@@ -290,7 +295,7 @@ python app/upload.py reset
 | `data/intent/`           | 251 training/test queries for the intent classifier                                                                                                                                | `training/make_intent_data.py` (templates) + 60 hand-written queries; none appear in the evaluation set                                                                      |
 | `report/evidence/`       | the printed output of every experiment                                                                                                                                             | the scripts in section 6                                                                                                                                                     |
 
-Main result files: `eval_results.txt` (frozen), `eval_results_posthoc.txt`, `eval_per_question_frozen.csv`
+Main result files: `eval_results.txt` (frozen), `eval_recheck.txt` (D26 corrections), `eval_results_posthoc.txt`, `eval_per_question_frozen.csv`
 and `eval_per_question_posthoc.csv` (per-question results for the failure analysis), and `grid_*.txt`
 (optimisation).
 
@@ -302,6 +307,8 @@ in the retrieval evaluation (D23).
 ## 10. Known limitations
 
 - **Small test set:** 54 answerable and 6 unanswerable questions; differences of a few points are within noise.
+- **Intent model:** 0.985 on template-based test queries but 0.463 on the real evaluation questions (D26), so
+  the hybrid retriever is used by default and multi-hop decomposition is sometimes triggered unnecessarily.
 - **Abstention:** 2 of 6 unanswerable questions are still answered (D24).
 - **Conflict tagger:** has no "different object" reason, so two different recalls of the same company
   and year can be tagged as a genuine conflict (2 of 8).

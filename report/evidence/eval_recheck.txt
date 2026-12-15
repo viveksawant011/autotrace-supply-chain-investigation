@@ -1,0 +1,26 @@
+
+FROZEN results, 54 answerable questions: cite hit as reported -> corrected
+   full              0.685 -> 0.667   (37 -> 36 questions)
+   no_router         0.685 -> 0.667   (37 -> 36 questions)
+   no_decomposition  0.833 -> 0.833   (45 -> 45 questions)
+   no_verifier       0.685 -> 0.685   (37 -> 37 questions)
+   intent accuracy on evaluation questions: 25/54 = 0.463
+      contradiction  -> {'contradiction': 8}
+      lexical        -> {'exact': 4, 'temporal': 4, 'multi_hop': 1, 'contradiction': 1}
+      multi_hop      -> {'multi_hop': 4, 'temporal': 5, 'exact': 1}
+      relational     -> {'multi_hop': 5, 'temporal': 2, 'relational': 1}
+      semantic       -> {'temporal': 6, 'semantic': 2, 'multi_hop': 2}
+      temporal       -> {'multi_hop': 2, 'temporal': 6}
+
+POSTHOC results, 54 answerable questions: cite hit as reported -> corrected
+   full              0.796 -> 0.759   (43 -> 41 questions)
+   no_router         0.833 -> 0.796   (45 -> 43 questions)
+   no_decomposition  0.796 -> 0.759   (43 -> 41 questions)
+   no_verifier       0.796 -> 0.796   (43 -> 43 questions)
+   intent accuracy on evaluation questions: 25/54 = 0.463
+      contradiction  -> {'contradiction': 8}
+      lexical        -> {'exact': 4, 'temporal': 4, 'multi_hop': 1, 'contradiction': 1}
+      multi_hop      -> {'multi_hop': 4, 'temporal': 5, 'exact': 1}
+      relational     -> {'multi_hop': 5, 'temporal': 2, 'relational': 1}
+      semantic       -> {'temporal': 6, 'semantic': 2, 'multi_hop': 2}
+      temporal       -> {'multi_hop': 2, 'temporal': 6}

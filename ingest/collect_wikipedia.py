@@ -39,11 +39,20 @@ RAW = pathlib.Path("data/raw/html")
 RAW.mkdir(parents=True, exist_ok=True)
 CATALOGUE = pathlib.Path("data/metadata/wikipedia_catalogue.csv")
 
+# Reproducibility: if the catalogue exists, download exactly the revisions used in the project (oldid);
+# otherwise (first run) download the current version of each article and record its revision ID.
+pinned = {}
+if CATALOGUE.exists():
+    pinned = {r["title"]: r["revision_id"] for r in csv.DictReader(open(CATALOGUE, encoding="utf-8"))}
+
 rows = []
-for title in TITLES:
+for title in (pinned or TITLES):
     time.sleep(0.5)                                   # be polite to the API
-    params = {"action": "parse", "page": title, "prop": "text|revid",
-              "redirects": 1, "format": "json", "formatversion": 2}
+    params = {"action": "parse", "prop": "text|revid", "format": "json", "formatversion": 2}
+    if title in pinned:
+        params["oldid"] = pinned[title]               # the exact text used in the project
+    else:
+        params.update(page=title, redirects=1)
     data = requests.get(API, params=params, headers=HEADERS, timeout=60).json()
     if "error" in data:
         print(f"NOT FOUND: {title}  ({data['error'].get('info')})")

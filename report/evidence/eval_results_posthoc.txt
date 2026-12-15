@@ -1,4 +1,4 @@
-dense index: 1025 vectors (0 newly encoded)
+dense index: 1025 vectors (1025 newly encoded)
 RETRIEVAL (54 answerable questions)
 strategy      R@5   R@10    MRR  nDCG@10
 bm25        0.759  0.852  0.682    0.695
@@ -18,18 +18,26 @@ system             1.000         0.700         0.600         0.875         0.600
 
 ANSWERS (60 questions)
 config             answered abstain ok  best F1 ref recall cite hit false genuine  sec/q
-full                  0.963      0.667    0.333      0.672    0.796         0.250   0.95
-no_router             0.963      0.667    0.355      0.706    0.833         0.250   0.89
-no_decomposition      0.963      0.667    0.334      0.672    0.796         0.250   0.94
-no_verifier           1.000      0.000    0.354      0.700    0.796         0.250   0.24
+full                  0.963      0.667    0.333      0.672    0.759         0.250   1.40
+no_router             0.963      0.667    0.355      0.706    0.796         0.250   1.36
+no_decomposition      0.963      0.667    0.334      0.672    0.759         0.250   1.30
+no_verifier           1.000      0.000    0.354      0.700    0.796         0.250   0.27
 
 full system per category (cite hit / best F1 / answered):
    contradiction  1.00 / 0.18 / 8/8
    lexical        0.70 / 0.37 / 10/10
-   multi_hop      0.80 / 0.31 / 9/10
+   multi_hop      0.70 / 0.31 / 9/10
    relational     0.88 / 0.30 / 8/8
-   semantic       0.60 / 0.28 / 9/10
+   semantic       0.50 / 0.28 / 9/10
    temporal       0.88 / 0.41 / 8/8
    unanswerable   0.00 / 0.00 / 2/6
-mean time per stage (full): {'retrieval': 0.05, 'evidence': 0.22, 'verification': 0.68}
+mean time per stage (full): {'retrieval': 0.05, 'evidence': 0.28, 'verification': 1.07}
+
+intent accuracy on the 54 answerable evaluation questions: 0.463
+   contradiction  -> {'contradiction': 8}
+   exact          -> {'exact': 4, 'temporal': 4, 'multi_hop': 1, 'contradiction': 1}
+   multi_hop      -> {'multi_hop': 4, 'temporal': 5, 'exact': 1}
+   relational     -> {'multi_hop': 5, 'temporal': 2, 'relational': 1}
+   semantic       -> {'temporal': 6, 'semantic': 2, 'multi_hop': 2}
+   temporal       -> {'multi_hop': 2, 'temporal': 6}
 per-question results -> report/evidence/eval_per_question.csv

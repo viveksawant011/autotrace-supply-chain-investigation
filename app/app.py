@@ -19,7 +19,7 @@ import upload                        # noqa: E402
 from db import connect               # noqa: E402
 from ner import COMPANIES, load_nlp  # noqa: E402
 from pipeline import THRESHOLD, AutoTrace   # noqa: E402
-from router import WEIGHTS           # noqa: E402
+from router import WEIGHTS, route_rules   # noqa: E402
 
 st.set_page_config(page_title="AutoTrace", layout="wide")
 st.markdown(ui.CSS, unsafe_allow_html=True)
@@ -80,7 +80,8 @@ with ask:
                    on_click=lambda e=example: st.session_state.update(q=e))   # fill the box, then rerun
     with st.expander("Settings"):
         c1, c2, c3, c4 = st.columns(4)
-        strategy = c1.selectbox("Retrieval strategy", STRATEGIES, help="auto: the intent model chooses the weights")
+        strategy = c1.selectbox("Retrieval strategy", STRATEGIES, index=STRATEGIES.index("hybrid"),
+                                help="hybrid is the recommended default (D26); auto lets the intent model choose the weights")
         decompose = c2.toggle("Multi-hop decomposition", True)
         verify = c3.toggle("Verify facts (NLI)", True)
         k = c4.slider("Passages used", 1, 10, 8, help="8 is the final configuration (D25)")
@@ -106,9 +107,9 @@ with ask:
                                 f'{ui.link(title, url)}</div>', unsafe_allow_html=True)
 
         st.subheader("Evidence")
-        tabs = st.tabs([f"Supported ({len(s['supported'])})", f"Conflicts ({len(s['conflicting'])})",
-                        f"Inferred ({len(s['inferred'])})", f"Missing ({len(s['missing'])})",
-                        f"Uncertainty ({len(s['uncertainty'])})"])
+        tabs = st.tabs([f"1 Supported ({len(s['supported'])})", f"2 Conflicts ({len(s['conflicting'])})",
+                        f"3 Inferred ({len(s['inferred'])})", f"4 Missing ({len(s['missing'])})",
+                        f"5 Uncertainty ({len(s['uncertainty'])})"])
         with tabs[0]:
             for f in s["supported"]:
                 title, url, source = info(f["chunk_id"])
@@ -140,7 +141,8 @@ with ask:
                 st.markdown(f"- {x}")
 
         with st.expander("How this answer was produced"):
-            weights = WEIGHTS.get(r["intent"]) if strategy == "auto" else {strategy: 1.0}
+            weights = {"auto": WEIGHTS.get(r["intent"]), "rules": route_rules(query)[1],
+                       "hybrid": {"bm25": 1.0, "dense": 1.0}}.get(strategy, {strategy: 1.0})   # as in Router.search
             t = r["timing"]
             st.markdown(ui.steps([
                 ("Route and retrieve", f"{r['intent']} ({r['intent_prob']:.2f}), {len(r['chunks'])} passages", t["retrieval"]),
@@ -153,9 +155,14 @@ with ask:
                 for hop in r["plan"]["hops"]:
                     st.markdown(f"- {hop['sub_question']}: {hop['found'] or 'nothing found'}")
             _, ranked = system.router.search(query, k=k, strategy=strategy)       # same call as the pipeline
+            routed = {cid: (sc, src) for cid, sc, src in ranked}
+            st.write("Passages passed to the evidence builder (multi-hop passages first, then the fused ranking):")
             st.dataframe(
-                pd.DataFrame([{"rank": i + 1, "passage": info(cid)[0], "RRF score": sc, "found by": ", ".join(src)}
-                              for i, (cid, sc, src) in enumerate(ranked)]),
+                pd.DataFrame([{"#": i + 1, "passage": info(cid)[0],
+                               "origin": "fused ranking" if cid in routed else "multi-hop plan",
+                               "RRF score": routed.get(cid, (0.0, []))[0],
+                               "found by": ", ".join(routed.get(cid, (0.0, ["decomposer"]))[1])}
+                              for i, cid in enumerate(r["chunks"])]),
                 hide_index=True, width="stretch",
                 column_config={"RRF score": st.column_config.ProgressColumn(
                     format="%.4f", min_value=0.0, max_value=max((sc for _, sc, _ in ranked), default=1))})
