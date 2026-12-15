@@ -1,15 +1,3 @@
-"""Verifier: is each claim supported by its cited evidence? Answer or abstain? (Req F)
-
-Three independent checks per claim (not an LLM grading itself):
-  1. NLI entailment   P(entailment), premise = cited chunk, hypothesis = claim (model from D18)
-  2. number match     every number in the claim also appears in the cited chunk
-  3. entity match     every company in the claim appears in the chunk (text or its document's company)
-  support score = P(entailment) if checks 2 and 3 pass, otherwise 0
-Answer level: coverage = share of asked companies / years / multi-hop sub-questions that have
-verified support. Abstain if no claim is verified or coverage < 0.5.
-Evaluation on data/claims/claims.csv: threshold chosen on DEV (best F1), results reported on TEST.
-Run from the repository root:  python reasoning/verifier.py
-"""
 import csv
 import re
 import sqlite3

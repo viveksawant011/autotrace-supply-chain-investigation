@@ -1,12 +1,3 @@
-"""Step 12 - turn the 10-K HTML filings into relevant text paragraphs.
-
-1. HTML -> paragraphs: drop hidden XBRL data, end every block element (p, div, tr, li)
-   with a line break, so each paragraph becomes one line of text.
-2. Keep a paragraph (>= 25 words) if it
-   - mentions a disruption term in a supply/production context, or
-   - mentions customers AND names an OEM  -> supplier -> OEM relationship evidence.
-Run from the repository root:  python ingest/extract_sec.py
-"""
 import csv
 import json
 import pathlib

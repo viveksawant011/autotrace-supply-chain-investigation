@@ -1,8 +1,3 @@
-"""SQLite storage for AutoTrace: one row per document, one row per chunk.
-
-A "document" is the smallest unit we can cite: one recall, one report page,
-one 10-K paragraph or one Wikipedia paragraph.
-"""
 import sqlite3
 
 DB_PATH = "data/autotrace.db"

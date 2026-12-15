@@ -1,4 +1,3 @@
-"""Look of the app: colours, fonts and small HTML helpers. No NLP logic in this file."""
 import html
 
 INK, STEEL, LINE = "#14213D", "#5B6B82", "#D5DCE4"

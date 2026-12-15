@@ -1,17 +1,3 @@
-"""Multi-hop retrieval: decompose a question, retrieve per sub-question, combine (Req D).
-
-Rule-based decomposition (3 patterns):
-  A  supplier named, no OEM   "Which carmakers could be hit if Aptiv runs short of chips?"
-       hop 1: stored relations  -> Aptiv's OEM customers (with evidence sentences)
-       hop 2: for each OEM, retrieve "<OEM> <topic>" -> evidence of that OEM's exposure
-  B  OEM named, no supplier   "Which suppliers of BMW were affected by the chip shortage?"
-       hop 1: stored relations  -> BMW's suppliers
-       hop 2: for each supplier, retrieve "<supplier> <topic>"
-  C  otherwise (e.g. two companies): one sub-question per company
-An answer entity is kept only if BOTH hops give evidence, so the answer depends on combined
-evidence from different documents, never on a single passage.
-Run from the repository root:  python reasoning/decomposer.py
-"""
 import re
 import sqlite3
 import sys

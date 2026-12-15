@@ -1,10 +1,3 @@
-"""Step 19 - turn the Wikipedia articles into relevant text paragraphs.
-
-HTML -> paragraphs: only the article's body paragraphs (<p>). Infoboxes, tables,
-lists and the reference list are skipped; citation markers like [1] are removed.
-Selection: strong term + supply context, or customer + OEM name (on non-OEM articles).
-Run from the repository root:  python ingest/extract_wikipedia.py
-"""
 import csv
 import json
 import pathlib

@@ -1,15 +1,3 @@
-"""Evaluate AutoTrace on the 60 frozen questions (data/eval/queries.csv).
-
-1. Retrieval (54 answerable questions): Recall@5, Recall@10, MRR@10, nDCG@10 against the gold chunks,
-   for each retriever alone, the simple hybrid baseline, the router, and the full system
-   (router + multi-hop decomposition).
-2. Answers, full system and three ablations (no router, no decomposition, no verifier):
-     answered rate and abstention accuracy, best-fact token F1 and reference recall vs the reference
-     answer, citation hit (a cited fact comes from a gold chunk), false "genuine conflict" on the
-     8 contradiction questions (all are period/entity/scope differences), time per stage.
-Per-question results -> report/evidence/eval_per_question.csv (for the failure analysis).
-Run from the repository root:  python evaluation/run_eval.py
-"""
 import collections
 import csv
 import math

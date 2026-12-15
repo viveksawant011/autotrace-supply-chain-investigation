@@ -1,17 +1,3 @@
-"""Query router + Reciprocal Rank Fusion (Req B).
-
-1. Query type -> weight per retriever.
-     exact       an ID/code (e.g. 20V601000) or a "quoted phrase"  -> BM25 dominates
-     relational  a company + supplier/customer words                -> entity + dense
-     temporal    a year                                             -> entity (dates) + BM25 + dense
-     semantic    everything else                                    -> BM25 + dense
-     multi_hop / contradiction (intent model only)                  -> all retrievers
-   The fine-tuned intent classifier (models/intent, D16) predicts the type. The regex rules
-   (route_rules) remain as fallback and as baseline (strategy="rules").
-2. rrf(): combine ranked lists.  score(d) = sum over retrievers r of  w_r / (K + rank_r(d)),  K = 60
-   Only RANKS are used, so BM25 scores (0-20), cosine (0-1) and entity points need no rescaling.
-Run from the repository root:  python retrieval/router.py
-"""
 import collections
 import pathlib
 import re

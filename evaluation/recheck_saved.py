@@ -1,9 +1,3 @@
-"""Re-score the SAVED per-question results (no re-run) with two checks added after D25 (D26).
-
-1. Citation hit only counts if the system answered (an abstention shows no facts to the user).
-2. Intent accuracy on the real evaluation questions (category -> expected intent).
-Run from the repository root:  python evaluation/recheck_saved.py
-"""
 import collections
 import csv
 

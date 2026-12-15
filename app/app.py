@@ -1,7 +1,3 @@
-"""AutoTrace app: upload documents, ask questions, inspect evidence, compare strategies.
-Run from the repository root:   streamlit run app/app.py
-Logic only; the look (colours, fonts, HTML pieces) lives in app/style.py.
-"""
 import functools
 import sqlite3
 import sys

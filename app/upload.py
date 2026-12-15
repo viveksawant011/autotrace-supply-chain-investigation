@@ -1,13 +1,3 @@
-"""Add an uploaded file to the knowledge base, incrementally (Req A + app).
-
-  file -> text (one document per PDF page, like the annual reports; one per .txt file)
-       -> document type (TF-IDF classifier, D8; "unknown" if confidence < 0.5)
-       -> near-duplicate check (word 5-gram Jaccard >= 0.8 against stored documents, D7)
-       -> store + chunk (db.add_document) -> NER -> relations -> BM25 + dense + entity indexes
-Nothing is rebuilt: only the new chunks are processed.
-Uploads are stored with source = 'upload'.  Before re-running the frozen evaluation:
-    python app/upload.py reset        (removes all uploads; the dense index is rebuilt on next start)
-"""
 import datetime
 import json
 import pathlib

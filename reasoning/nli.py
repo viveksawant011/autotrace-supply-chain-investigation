@@ -1,13 +1,3 @@
-"""NLI / contradiction detection: pretrained cross-encoder vs lexical baseline (Req C, used in E/F).
-
-Model: cross-encoder/nli-deberta-v3-small. A CROSS-encoder reads premise and hypothesis together
-in one input ([CLS] premise [SEP] hypothesis [SEP]), so every word of one can attend to every word
-of the other, and outputs 3 scores: contradiction / entailment / neutral.
-Baseline (rules fixed before looking at results): share of hypothesis words found in the premise;
-high overlap + a new number or a negation mismatch -> contradiction; overlap >= 0.8 -> entailment.
-Evaluated on the 55 hand-labelled pairs in data/nli/pairs.csv.
-Run from the repository root:  python reasoning/nli.py
-"""
 import collections
 import csv
 import re

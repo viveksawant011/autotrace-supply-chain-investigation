@@ -1,11 +1,3 @@
-"""Dense (semantic) retrieval: sentence embeddings + FAISS (Req B).
-
-Each chunk becomes a 384-number vector (all-MiniLM-L6-v2) that represents its meaning.
-Vectors are L2-normalised, so inner product = cosine similarity.
-IndexFlatIP = exact search: the query is compared with every vector.
-Incremental: chunks missing from the saved index are encoded and added; nothing is rebuilt.
-Run from the repository root:  python retrieval/dense.py
-"""
 import json
 import pathlib
 import sqlite3

@@ -1,17 +1,3 @@
-"""BM25 lexical retrieval, implemented from scratch (Req B).
-
-score(q, d) = sum over query terms t of
-              IDF(t) * f(t,d) * (k1 + 1) / ( f(t,d) + k1 * (1 - b + b * |d| / avgdl) )
-
-  f(t,d)  how often term t occurs in chunk d          |d|    length of d in terms
-  avgdl   average chunk length                        k1, b  tuning constants (1.5, 0.75)
-  IDF(t) = ln(1 + (N - n_t + 0.5) / (n_t + 0.5))      N chunks, n_t chunks containing t
-
-The "1 +" inside the log keeps IDF positive. The textbook form ln((N - n + 0.5)/(n + 0.5))
-becomes negative when a term occurs in more than half of the chunks, so a matching chunk
-would score LOWER than a chunk without the term.
-Run from the repository root:  python retrieval/bm25.py
-"""
 import collections
 import math
 import re

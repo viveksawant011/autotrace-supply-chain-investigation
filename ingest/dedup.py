@@ -1,11 +1,3 @@
-"""Step 22 - find exact and near-duplicate documents (Req A).
-
-Similarity = Jaccard similarity of word 5-gram sets ("shingles").
-MinHash + LSH finds candidate pairs quickly; every candidate is then verified
-with the exact Jaccard. Duplicates are recorded, not deleted: a later filing that
-repeats an earlier paragraph with a changed number is useful evidence.
-Run from the repository root:  python ingest/dedup.py
-"""
 import itertools
 import re
 import time

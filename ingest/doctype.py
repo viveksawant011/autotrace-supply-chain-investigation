@@ -1,12 +1,3 @@
-"""Step 24/25 - document-type classifier: TF-IDF + logistic regression (Req A).
-
-Classes = the four kinds of document in our corpus. When a user uploads an unknown
-document, the classifier tells the system what kind of document it is.
-Evaluation: 5-fold cross-validation GROUPED BY COMPANY / ARTICLE, so paragraphs of the
-same company (incl. its near-duplicate FY2021/FY2022 paragraphs) are never in both
-training and test data. Baseline: always predict the most frequent class.
-Run from the repository root:  python ingest/doctype.py
-"""
 import pathlib
 
 import joblib

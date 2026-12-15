@@ -1,13 +1,3 @@
-"""Candidate sentence pairs for the NLI / contradiction evaluation set (Req C, E).
-
-Two kinds of REAL pairs from the corpus, for you to label by hand:
-  year_change   the same company says almost the same sentence in its FY2021 and FY2022 10-K,
-                but some words/numbers changed  -> often a "period" difference, not a contradiction
-  cross_source  two sentences from DIFFERENT sources (e.g. Wikipedia vs a report) with very
-                similar meaning (MiniLM cosine >= 0.7) -> agree, differ, or conflict?
-Output: data/nli/candidates.csv with empty columns `label` and `reason` to fill in.
-Run from the repository root:  python evaluation/make_nli_candidates.py
-"""
 import collections
 import csv
 import difflib

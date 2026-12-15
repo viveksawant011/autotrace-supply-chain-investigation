@@ -1,10 +1,3 @@
-"""Helpers for writing the 60-question evaluation set (data/eval/queries.csv).
-
-  python evaluation/eval_tools.py search "renesas fire 2021"   -> top chunks (BM25 + dense) to pick gold IDs
-  python evaluation/eval_tools.py show WIKI_tsmc_para13_c0       -> full text of one chunk
-  python evaluation/eval_tools.py check                          -> validates queries.csv
-queries.csv columns: qid, category, query, reference_answer, gold_chunks (IDs separated by ;), notes
-"""
 import collections
 import csv
 import difflib

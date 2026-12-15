@@ -1,16 +1,3 @@
-"""Step 5 - extract clean page text from the annual-report PDFs.
-
-Decisions, measured in Step 4 (report/evidence/step4_extraction_comparison.txt):
-  * Reading order: PDF content-stream order + de-hyphenation (method B):
-    1.1 % glued-column lines vs 43.6 % for sort=True; ~2 ms/page vs ~744 ms/page for pymupdf4llm.
-  * Page furniture (revised in Step 5b): a line is a header/footer only if BOTH
-      - it sits in the top or bottom margin band of the page (position), and
-      - it repeats on >= 10 % of the report's pages (frequency).
-    Frequency alone (v1) deleted thousands of numeric table cells, because every
-    number normalises to '#'.
-Every page is saved. Choosing the relevant pages is a separate step.
-Run from the repository root:  python ingest/extract_pdfs.py
-"""
 import collections
 import json
 import pathlib

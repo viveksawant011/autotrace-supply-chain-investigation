@@ -1,13 +1,3 @@
-"""Relation extraction between companies (Req A).
-
-Two simple extractors, both based on spaCy's dependency parse:
- 1. customer rule : "<supplier>'s customers include <OEM>, <OEM> ..."  -> (supplier, supply, OEM)
-                    In a 10-K "our customers" / "the Company's customers" means the filing company.
- 2. SVO rule      : <company A> (subject) -- verb --> <company B> (object or 'to/from/for B')
-                    -> (A, verb lemma, B), e.g. "CATL supplies cells to BMW" -> (CATL, supply, BMW)
-"we" / "the Company" as a subject means the document's own company (light coreference, see D10).
-Run from the repository root:  python ingest/relations.py   (full rebuild)
-"""
 import collections
 import random
 

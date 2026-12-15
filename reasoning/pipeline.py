@@ -1,11 +1,3 @@
-"""AutoTrace pipeline: one call from question to verified, cited answer (or abstention).
-
-  question -> intent (D16) -> multi-hop plan (D19) or routed retrieval (D15/D17)
-           -> evidence builder: 5 sections (D20) -> verifier on every supported fact (D21)
-           -> answer, or abstain if nothing is verified / coverage < 0.5
-Switches for the ablations: strategy (router or fixed retriever), decompose, verify.
-Run from the repository root:  python reasoning/pipeline.py
-"""
 import re
 import sys
 import time

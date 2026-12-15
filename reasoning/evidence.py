@@ -1,17 +1,3 @@
-"""Evidence builder: five separate answer sections with citations (Req E).
-
-  supported    sentences from retrieved chunks that match the question (MiniLM cosine), each cited
-  conflicting  pairs of retrieved sentences that NLI calls "contradiction", each with a reason tag:
-                 entity  - the sentences are about different companies
-                 period  - different reporting period (document period or years in the text)
-                 scope   - different kind of figure (percent vs money)
-                 genuine - same company, same period, same kind of figure -> a real conflict
-               Why the tag: NLI alone called FY2021-vs-FY2022 figures contradictions (D18).
-  inferred     multi-hop conclusions ("X may be affected") built from a link + exposure evidence
-  missing      asked-about companies/years or multi-hop partners with no evidence
-  uncertainty  warnings: weak matches, single source, genuine conflicts
-Run from the repository root:  python reasoning/evidence.py
-"""
 import csv
 import itertools
 import re

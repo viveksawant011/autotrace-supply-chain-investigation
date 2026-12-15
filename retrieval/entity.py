@@ -1,12 +1,3 @@
-"""Entity / date retrieval over the NER and relation tables (Req B).
-
-The query is parsed for (1) our companies (same gazetteer as NER, D10), (2) years, and
-(3) relation words (supplier, customer, ...). A chunk gets +1 for each company it mentions
-(or whose own document belongs to that company: 10-Ks call themselves "the Company"),
-+1 for each year it mentions or reports on, and +2 if it holds a stored supply relation of that
-company and the query asks about relations.
-Run from the repository root:  python retrieval/entity.py
-"""
 import collections
 import re
 import sqlite3

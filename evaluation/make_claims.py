@@ -1,13 +1,3 @@
-"""Claim set for evaluating the verifier on its own (Req F).
-
-Every claim cites one chunk; its label follows from how it was made:
-  verbatim         first ~75 % of a real sentence of the cited chunk      -> supported
-  number_changed   the sentence with one number altered                   -> unsupported
-  entity_swapped   the sentence with one company replaced by another      -> unsupported
-  wrong_citation   the sentence, but cited to a SIMILAR chunk of another document -> unsupported
-Each claim gets a split: dev (to choose the verifier's threshold) or test (to report results).
-Run from the repository root:  python eval/make_claims.py
-"""
 import csv
 import pathlib
 import random

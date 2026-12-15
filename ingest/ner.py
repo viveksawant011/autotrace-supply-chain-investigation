@@ -1,11 +1,3 @@
-"""Step 28 - named entity recognition on every chunk (Req A).
-
-spaCy's pretrained English model finds entities (ORG, DATE, MONEY, PERCENT, GPE, ...).
-An EntityRuler with our company names runs BEFORE the statistical NER, so that
-  (1) the companies in our corpus are always recognised as ORG, and
-  (2) every name variant gets one canonical ID ("BMW Group", "BMW AG" -> BMW).
-Run from the repository root:  python ingest/ner.py   (full rebuild of entities table)
-"""
 import collections
 import re
 import time

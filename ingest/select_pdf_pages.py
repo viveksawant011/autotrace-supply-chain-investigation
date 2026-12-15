@@ -1,11 +1,3 @@
-"""Step 9 - choose which PDF pages enter the corpus.
-
-Rule: keep a page if it mentions our disruption topics at least MIN_HITS times
-(counting all strong terms together) and has at least 50 words.
-"supplier" and "supply chain" are NOT strong terms: they appear on most pages
-of a report (codes of conduct, human rights), so they say little about disruptions.
-Run from the repository root:  python ingest/select_pdf_pages.py
-"""
 import json
 import pathlib
 import random
