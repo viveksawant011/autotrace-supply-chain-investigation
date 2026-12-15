@@ -85,9 +85,12 @@ with ask:
         decompose = c2.toggle("Multi-hop decomposition", True)
         verify = c3.toggle("Verify facts (NLI)", True)
         k = c4.slider("Passages used", 1, 10, 8, help="8 is the final configuration (D25)")
+        focus = st.toggle("Answer focus (D27)", False,
+                          help="An ID in the question limits the evidence to that document; supplier/customer "
+                               "questions show the extracted supply links first")
 
     if query:
-        r = system.answer(query, strategy=strategy, decompose=decompose, verify=verify, k=k)
+        r = system.answer(query, strategy=strategy, decompose=decompose, verify=verify, k=k, focus=focus)
         s = r["sections"]
         st.markdown(ui.lamp(r["abstain"], r["coverage"], len(r["verified"]), len(s["supported"]),
                             r["intent"], sum(r["timing"].values())), unsafe_allow_html=True)
@@ -103,8 +106,11 @@ with ask:
                 st.subheader("Sources")
                 for i, cid in enumerate(sources, 1):
                     title, url, source = info(cid)
+                    published = conn.execute("""SELECT d.published FROM chunks c JOIN documents d
+                                                ON d.doc_id = c.doc_id WHERE c.chunk_id = ?""", (cid,)).fetchone()[0]
                     st.markdown(f'<div class="source"><span class="ref">{i}</span> {ui.tag(source)}'
-                                f'{ui.link(title, url)}</div>', unsafe_allow_html=True)
+                                f'{ui.link(title, url)} <small class="muted">published {ui.esc(published or "n/a")}'
+                                f'</small></div>', unsafe_allow_html=True)
 
         st.subheader("Evidence")
         tabs = st.tabs([f"1 Supported ({len(s['supported'])})", f"2 Conflicts ({len(s['conflicting'])})",

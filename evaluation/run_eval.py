@@ -79,7 +79,8 @@ for s in ["bm25", "dense", "hybrid", "auto", "system"]:
 
 # ---------------- 2. answers + ablations ----------------
 configs = {"full": {}, "no_router": {"strategy": "hybrid"},
-           "no_decomposition": {"decompose": False}, "no_verifier": {"verify": False}}
+           "no_decomposition": {"decompose": False}, "no_verifier": {"verify": False},
+           "hybrid_focus": {"strategy": "hybrid", "focus": True}}          # D27, added after the evaluation
 per_question = []
 print(f"\nANSWERS ({len(rows)} questions)")
 print(f"{'config':<18}{'answered':>9}{'abstain ok':>11}{'best F1':>9}{'ref recall':>11}{'cite hit':>9}"

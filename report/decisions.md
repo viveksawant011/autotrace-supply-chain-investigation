@@ -527,3 +527,27 @@ default strategy.
   (`ingest/collect_wikipedia.py`); uploads keep their predicted document type in the title (`app/upload.py`);
   the app shows the numbered evidence sections (1-5), the actual retriever weights, and every passage passed to
   the evidence builder with its origin (fused ranking or multi-hop plan).
+
+## D27. Answer focus option (post-hoc, after the final review)
+
+- **Problem seen in the app:** "Which suppliers serve BMW?" returned true but non-answering sentences from BMW's own
+  report, and "When did BMW's recall 21V096000 begin?" mixed sentences from other BMW recalls. The verifier checks
+  faithfulness (the source says it), not relevance (it answers the question).
+- **Option `focus` in `AutoTrace.answer()` (`reasoning/pipeline.py`):** (1) an ID in the question (router `EXACT`
+  pattern) keeps only passages of that document; (2) relational questions put the stored supply relations (D11) first
+  (`supply_links()`), still checked by the verifier.
+- **First attempt, links always first:** relational cite hit fell 0.88 -> 0.62 and full cite hit 0.759 -> 0.741
+  (`report/evidence/eval_results_d27.txt`, first run): the links pushed the gold sentences out of the 5 slots.
+  Reverted to an option, off by default.
+- **Measured as an extra configuration (`hybrid_focus`, second run of `eval_results_d27.txt`):**
+
+  | Configuration      | Answered | Abstain ok | Ref recall | Cite hit | s/question |
+  | ------------------ | -------- | ---------- | ---------- | -------- | ---------- |
+  | full (auto)        | 0.963    | 4/6        | 0.672      | 0.759    | 1.41       |
+  | hybrid (no router) | 0.963    | 4/6        | 0.706      | 0.796    | 1.42       |
+  | hybrid + focus     | 0.944    | 4/6        | 0.666      | 0.778    | 1.21       |
+
+- **Decision:** focus does not improve on plain hybrid (cite hit -0.018 = one question, within noise; ref recall
+  -0.040), so it stays **off by default** in the pipeline and the app. It remains a switch in the app for questions that
+  name a recall ID or ask for suppliers/customers, where it shows the targeted evidence. The other configurations
+  reproduce D26 exactly. Final recommended configuration unchanged: hybrid retrieval, focus off.
